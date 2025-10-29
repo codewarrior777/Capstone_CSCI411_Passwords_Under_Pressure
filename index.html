@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passwords Under Pressure - Cybersecurity Project</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Security Headers -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+<body>
+    <!-- Scanner Line -->
+    <div class="scanner-line"></div>
+    
+    <!-- Particles -->
+    <div class="particles-container">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Matrix Rain -->
+    <div class="matrix-rain" id="matrixRain"></div>
+
+    <!-- Security Shield Overlay -->
+    <div id="securityShield" class="security-shield">
+        <div class="shield-content">
+            <div class="shield-icon">🛡️</div>
+            <h3>SECURITY PROTOCOLS ACTIVE</h3>
+            <p>Cybersecurity defenses engaged</p>
+        </div>
+    </div>
+
+    <header>
+        <nav>
+            <h1>🔐 Passwords Under Pressure</h1>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#experiment">Tester</a></li>
+                <li><a href="#methodology">Methodology</a></li>
+                <li><a href="#simulator">Simulator</a></li>
+                <li><a href="#solutions">Solutions</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>Why Password Complexity Still Matters</h2>
+            <p>Exploring the critical role of password strength in modern cybersecurity defenses</p>
+            <button onclick="location.href='#experiment'">See the Experiment →</button>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card">
+            <h3>671%</h3>
+            <p>Increase in brute force attacks (2023)</p>
+        </div>
+        <div class="stat-card">
+            <h3>81%</h3>
+            <p>Company breaches involve weak passwords</p>
+        </div>
+        <div class="stat-card">
+            <h3>59%</h3>
+            <p>People reuse passwords across accounts</p>
+        </div>
+    </section>
+
+    <section id="experiment" class="experiment-section">
+        <h2>Interactive Password Tester</h2>
+        <div class="password-tester">
+            <div class="security-notice">
+                <span class="lock-icon">🔒</span>
+                Client-side evaluation only - no data transmitted
+            </div>
+            <input type="text" id="passwordInput" placeholder="Test your password strength..." maxlength="100">
+            <div class="strength-meter">
+                <div class="strength-bar" id="strengthBar"></div>
+            </div>
+            <div id="crackTime" class="crack-time">Estimated crack time: </div>
+            <div id="recommendations" class="recommendations"></div>
+        </div>
+    </section>
+
+    <!-- Methodology Section -->
+    <section id="methodology" class="methodology-section">
+        <div class="container">
+            <h2>Research Methodology</h2>
+            <div class="methodology-grid">
+                <div class="method-card">
+                    <div class="method-icon">🔧</div>
+                    <h3>Tools Used</h3>
+                    <ul>
+                        <li><strong>Hashcat</strong> - World's fastest password recovery tool</li>
+                        <li><strong>John the Ripper</strong> - Popular password cracking software</li>
+                        <li><strong>Kali Linux</strong> - Penetration testing environment</li>
+                        <li><strong>Custom Python Scripts</strong> - For data analysis</li>
+                    </ul>
+                </div>
+                
+                <div class="method-card">
+                    <div class="method-icon">⚡</div>
+                    <h3>Testing Parameters</h3>
+                    <ul>
+                        <li><strong>Hardware:</strong> RTX 4090 GPU</li>
+                        <li><strong>Attack Methods:</strong> Dictionary, Rule-based, Brute-force</li>
+                        <li><strong>Hash Types:</strong> NTLM, MD5, SHA-256</li>
+                        <li><strong>Wordlists:</strong> rockyou.txt, custom lists</li>
+                    </ul>
+                </div>
+                
+                <div class="method-card">
+                    <div class="method-icon">📊</div>
+                    <h3>Security Protocols</h3>
+                    <ul>
+                        <li>Client-side evaluation only</li>
+                        <li>No data storage or transmission</li>
+                        <li>Input sanitization implemented</li>
+                        <li>XSS prevention measures</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Code Examples -->
+            <div class="code-examples">
+                <h3>Example Commands</h3>
+                <div class="code-block">
+                    <pre><code># Dictionary Attack
+hashcat -m 1000 -a 0 hashes.txt rockyou.txt
+
+# Rule-based Attack  
+hashcat -m 1000 -a 0 hashes.txt -r best64.rule
+
+# Brute-force Attack
+hashcat -m 1000 -a 3 hashes.txt ?a?a?a?a?a?a?a?a</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brute Force Simulator Section -->
+    <section id="simulator" class="simulator-section">
+        <div class="container">
+            <h2>Brute Force Attack Simulator</h2>
+            <div class="security-warning">
+                <span class="warning-icon">⚠️</span>
+                SIMULATION ONLY - No actual attacks performed
+            </div>
+            <div class="simulator-container">
+                <div class="simulator-controls">
+                    <div class="control-group">
+                        <label for="simPassword">Test Password:</label>
+                        <input type="text" id="simPassword" placeholder="Enter password to simulate attack..." maxlength="50">
+                    </div>
+                    <div class="control-group">
+                        <label for="attackType">Attack Type:</label>
+                        <select id="attackType">
+                            <option value="basic">Basic Brute Force</option>
+                            <option value="advanced">Advanced GPU Attack</option>
+                            <option value="cloud">Cloud Cluster Attack</option>
+                        </select>
+                    </div>
+                    <button id="startAttack" class="attack-btn">Launch Attack Simulation</button>
+                </div>
+                
+                <div class="simulator-visualization">
+                    <div class="attack-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="progress-stats">
+                            <span id="attemptsCount">0</span> attempts
+                            <span id="timeElapsed">0s</span> elapsed
+                        </div>
+                    </div>
+                    
+                    <div class="password-display">
+                        <div class="current-attempt" id="currentAttempt">Waiting to start...</div>
+                        <div class="status-message" id="statusMessage">Ready to simulate attack</div>
+                    </div>
+                    
+                    <div class="attack-log" id="attackLog">
+                        <div class="log-entry">🔍 Attack simulation ready</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results" class="results-section">
+        <div class="container">
+            <h2>Cracking Time Results</h2>
+            <div class="results-grid">
+                <div class="result-chart">
+                    <div class="chart-bar" data-time="0.001">
+                        <div class="bar-label">password123</div>
+                        <div class="bar-fill weak"></div>
+                        <div class="bar-time">&lt; 1 second</div>
+                    </div>
+                    <div class="chart-bar" data-time="0.5">
+                        <div class="bar-label">P@ssw0rd!</div>
+                        <div class="bar-fill medium"></div>
+                        <div class="bar-time">30 minutes</div>
+                    </div>
+                    <div class="chart-bar" data-time="24">
+                        <div class="bar-label">MyDog2024!</div>
+                        <div class="bar-fill strong"></div>
+                        <div class="bar-time">24 hours</div>
+                    </div>
+                    <div class="chart-bar" data-time="876000">
+                        <div class="bar-label">C0mpl3x!Ty_M@tt3r5_2024!</div>
+                        <div class="bar-fill very-strong"></div>
+                        <div class="bar-time">100+ years</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Practices Section -->
+    <section id="solutions" class="solutions-section">
+        <div class="container">
+            <h2>Best Practices & Solutions</h2>
+            <div class="solutions-grid">
+                <div class="solution-card">
+                    <h3>🔐 For Users</h3>
+                    <ul>
+                        <li>Use 12+ character passwords</li>
+                        <li>Combine length + complexity</li>
+                        <li>Enable Multi-Factor Authentication (MFA)</li>
+                        <li>Use password managers</li>
+                        <li>Never reuse passwords</li>
+                    </ul>
+                </div>
+                
+                <div class="solution-card">
+                    <h3>🏢 For Organizations</h3>
+                    <ul>
+                        <li>Implement password policies</li>
+                        <li>Regular security training</li>
+                        <li>Monitor breach databases</li>
+                        <li>Use enterprise password managers</li>
+                        <li>Conduct regular audits</li>
+                    </ul>
+                </div>
+                
+                <div class="solution-card">
+                    <h3>🛠️ Technical Solutions</h3>
+                    <ul>
+                        <li>Rate limiting on login attempts</li>
+                        <li>Account lockout policies</li>
+                        <li>Password strength meters</li>
+                        <li>Breached password detection</li>
+                        <li>Biometric authentication</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About the Developer Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2>About the Developer</h2>
+            <div class="about-content">
+                <div class="developer-card">
+                    <div class="developer-avatar">
+                        <div class="avatar-glitch"></div>
+                        <span>🚀</span>
+                    </div>
+                    <div class="developer-info">
+                        <h3>Computer Science & Information Security</h3>
+                        <div class="skills-grid">
+                            <div class="skill-tag">Cybersecurity</div>
+                            <div class="skill-tag">Web Development</div>
+                            <div class="skill-tag">Penetration Testing</div>
+                            <div class="skill-tag">Network Security</div>
+                            <div class="skill-tag">JavaScript</div>
+                            <div class="skill-tag">Python</div>
+                        </div>
+                        <p class="passion">Passionate about building secure digital futures and educating others about cybersecurity threats and prevention.</p>
+                    </div>
+                </div>
+                
+                <div class="project-stats">
+                    <div class="project-stat">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Lines of Code</div>
+                    </div>
+                    <div class="project-stat">
+                        <div class="stat-number">6</div>
+                        <div class="stat-label">Interactive Sections</div>
+                    </div>
+                    <div class="project-stat">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Secure Client-side</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    
+    <script>
+        // Crear efecto Matrix Rain con números
+        function createMatrixRain() {
+            const matrixRain = document.getElementById('matrixRain');
+            const characters = '010110100110101010101001011010010110';
+            
+            for (let i = 0; i < 50; i++) {
+                const column = document.createElement('div');
+                column.className = 'matrix-column';
+                column.style.left = Math.random() * 100 + '%';
+                column.style.animationDuration = (Math.random() * 10 + 5) + 's';
+                column.style.animationDelay = Math.random() * 5 + 's';
+                
+                let text = '';
+                for (let j = 0; j < 25; j++) {
+                    text += characters.charAt(Math.floor(Math.random() * characters.length)) + '<br>';
+                }
+                column.innerHTML = text;
+                
+                matrixRain.appendChild(column);
+            }
+        }
+
+        // Crear más partículas dinámicamente
+        function createParticles() {
+            const container = document.querySelector('.particles-container');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 20 + 10) + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Inicializar efectos
+        document.addEventListener('DOMContentLoaded', function() {
+            createMatrixRain();
+            createParticles();
+            
+            // Ocultar escudo de seguridad después de 3 segundos
+            setTimeout(() => {
+                document.getElementById('securityShield').style.display = 'none';
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
