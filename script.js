@@ -124,79 +124,6 @@ function generatePassword(length = 12, options = {}) {
     return password;
 }
 
-// Brute force simulator
-class BruteForceSimulator {
-    constructor() {
-        this.isRunning = false;
-        this.currentAttempt = 0;
-        this.maxAttempts = 10000;
-    }
-    
-    simulateAttack(password, options = {}) {
-        return new Promise((resolve) => {
-            this.isRunning = true;
-            this.currentAttempt = 0;
-            
-            const charset = options.charset || 'abcdefghijklmnopqrstuvwxyz';
-            const interval = setInterval(() => {
-                if (!this.isRunning || this.currentAttempt >= this.maxAttempts) {
-                    clearInterval(interval);
-                    this.isRunning = false;
-                    resolve(false);
-                    return;
-                }
-                
-                this.currentAttempt++;
-                const attempt = this.generateAttempt(charset, password.length);
-                
-                // Update UI
-                this.updateProgress(this.currentAttempt, attempt);
-                
-                if (attempt === password) {
-                    clearInterval(interval);
-                    this.isRunning = false;
-                    resolve(true);
-                }
-            }, options.delay || 10);
-        });
-    }
-    
-    generateAttempt(charset, length) {
-        let attempt = '';
-        for (let i = 0; i < length; i++) {
-            attempt += charset[Math.floor(Math.random() * charset.length)];
-        }
-        return attempt;
-    }
-    
-    updateProgress(attempt, currentTry) {
-        const progressElement = document.getElementById('attackProgress');
-        const attemptElement = document.getElementById('currentAttempt');
-        const logElement = document.getElementById('attackLog');
-        
-        if (progressElement) {
-            const progress = (attempt / this.maxAttempts) * 100;
-            progressElement.style.width = `${progress}%`;
-        }
-        
-        if (attemptElement) {
-            attemptElement.textContent = currentTry;
-        }
-        
-        if (logElement && attempt % 100 === 0) {
-            const logEntry = document.createElement('div');
-            logEntry.className = 'log-entry';
-            logEntry.textContent = `Attempt ${attempt}: ${currentTry}`;
-            logElement.appendChild(logEntry);
-            logElement.scrollTop = logElement.scrollHeight;
-        }
-    }
-    
-    stopAttack() {
-        this.isRunning = false;
-    }
-}
-
 // =======================
 // 🎄 CHRISTMAS EGGS SYSTEM
 // =======================
@@ -207,7 +134,8 @@ function checkChristmasEggs(password) {
         'santa': '🎅 Santa says: "This password is as predictable as my Christmas Eve route!"',
         'christmas': '🎄 Merry Christmas! Hope you don\'t get hacked during the holidays with this password.',
         'present': '🎁 This "present" you\'re giving to hackers on a silver platter.',
-        '2025': '⛄ The year as a password? At least it\'s not 2024! But still weak.',
+        '2024': '⛄ The year as a password? At least it\'s current! But still weak.',
+        '2025': '🎆 Thinking ahead! But this password is still too predictable.',
         'reindeer': '🦌 Rudolph could hack this password with his red nose.',
         'snowman': '☃️ This password melts faster than a snowman in summer.',
         '123456': '🎯 This password is hackers\' favorite Christmas gift!',
@@ -222,11 +150,20 @@ function checkChristmasEggs(password) {
         const message = christmasEggs[password.toLowerCase()];
         showChristmasNotification(message);
         triggerChristmasEffects();
+        return true;
     }
+    return false;
 }
 
 function showChristmasNotification(message) {
+    // Remove any existing notification
+    const existingNotification = document.querySelector('.christmas-notification');
+    if (existingNotification) {
+        existingNotification.remove();
+    }
+    
     const notification = document.createElement('div');
+    notification.className = 'christmas-notification';
     notification.style.cssText = `
         position: fixed;
         top: 20px;
@@ -318,8 +255,13 @@ const christmasCSS = `
         opacity: 0;
     }
 }
+
+.christmas-notification {
+    animation: snowFall 0.5s ease-in-out !important;
+}
 `;
 
+// Inject Christmas styles
 const style = document.createElement('style');
 style.textContent = christmasCSS;
 document.head.appendChild(style);
@@ -330,7 +272,10 @@ document.head.appendChild(style);
 
 // Initialize when DOM is loaded
 document.addEventListener('DOMContentLoaded', function() {
-    // Password input handler
+    console.log('🔐 Password Under Pressure - System Initialized');
+    console.log('🎄 Christmas Eggs System - Ready for testing!');
+    
+    // Password input handler - MAIN FUNCTION THAT TRIGGERS EVERYTHING
     const passwordInput = document.getElementById('passwordInput');
     if (passwordInput) {
         passwordInput.addEventListener('input', function(e) {
@@ -340,9 +285,13 @@ document.addEventListener('DOMContentLoaded', function() {
             const analysis = analyzePasswordStrength(password);
             updateStrengthMeter(analysis);
             
-            // Check for Christmas eggs
+            // ✅ CHECK CHRISTMAS EGGS - THIS IS THE KEY LINE!
             checkChristmasEggs(password);
         });
+        
+        console.log('✅ Password input listener attached');
+    } else {
+        console.log('❌ Password input element not found');
     }
     
     // Generate password button
@@ -360,20 +309,44 @@ document.addEventListener('DOMContentLoaded', function() {
                 passwordInput.value = password;
                 const analysis = analyzePasswordStrength(password);
                 updateStrengthMeter(analysis);
+                
+                // Also check for Christmas eggs when generating
+                checkChristmasEggs(password);
             }
         });
+        console.log('✅ Generate button listener attached');
     }
     
-    // Copy password button
-    const copyBtn = document.getElementById('copyBtn');
-    if (copyBtn) {
-        copyBtn.addEventListener('click', function() {
-            if (passwordInput && passwordInput.value) {
-                navigator.clipboard.writeText(passwordInput.value).then(() => {
-                    showTempMessage('Password copied to clipboard!');
-                });
+    // Test Christmas eggs button (for demonstration)
+    const testEggsBtn = document.getElementById('testEggsBtn');
+    if (!testEggsBtn) {
+        // Create a test button if it doesn't exist
+        const testBtn = document.createElement('button');
+        testBtn.textContent = 'Test Christmas Eggs';
+        testBtn.style.cssText = `
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #ffd700;
+            color: #d50000;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1000;
+        `;
+        testBtn.onclick = function() {
+            const testPasswords = ['santa', 'christmas', '123456', 'password', '2024'];
+            const randomPassword = testPasswords[Math.floor(Math.random() * testPasswords.length)];
+            if (passwordInput) {
+                passwordInput.value = randomPassword;
+                const analysis = analyzePasswordStrength(randomPassword);
+                updateStrengthMeter(analysis);
+                checkChristmasEggs(randomPassword);
             }
-        });
+        };
+        document.body.appendChild(testBtn);
     }
 });
 
@@ -442,7 +415,7 @@ Object.freeze(window);
 Object.seal(window);
 
 // Security: Make critical functions read-only
-Object.defineProperty(window, 'testPassword', {
+Object.defineProperty(window, 'analyzePasswordStrength', {
     writable: false,
     configurable: false
 });
@@ -461,8 +434,8 @@ if (SECURITY_CONFIG.enableDebugProtection) {
     };
 }
 
-console.log('Security system initialized - All protections active');
-console.log('Christmas Eggs system loaded - Happy Holidays 2025!');
+console.log('🎄 Christmas Eggs System - Loaded and Ready!');
+console.log('💡 Try these passwords: "santa", "christmas", "123456", "password", "2024"');
 
 // =======================
 // MATRIX RAIN ANIMATION
@@ -505,3 +478,4 @@ function createMatrixColumn(container) {
 // Initialize matrix rain
 setTimeout(createMatrixRain, 1000);
 setInterval(createMatrixRain, 20000);
+
