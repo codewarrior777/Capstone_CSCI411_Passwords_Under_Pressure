@@ -1,0 +1,25 @@
+{
+  "name": "Passwords Under Pressure",
+  "short_name": "PasswordTool",
+  "description": "Cybersecurity password strength analyzer and attack simulator",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#00ffff",
+  "orientation": "any",
+  "categories": ["education", "security", "utilities"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiIGZpbGw9IiMwYTBhMGEiLz48cGF0aCBkPSJNOTYgMzJDNjQuNTM2IDMyIDM4IDU4LjUzNiAzOCA5MEMzOCAxMjEuNDY0IDY0LjUzNiAxNDggOTYgMTQ4QzEyNy40NjQgMTQ4IDE1NCAxMjEuNDY0IDE1NCA5MEMxNTQgNTguNTM2IDEyNy40NjQgMzIgOTYgMzJaTTExMiAxMjBWODEuNjA5QzEyNi42NjkgODcuNTAzIDEzOCAxMDIuMjYxIDEzOCAxMTlDMTM4IDEyMS4yMDkgMTM3LjY0NCAxMjMuMzUxIDEzNi45ODIgMTI1LjM5MkwxMTIgMTIwWk0xMTIgMTE0LjM5MVY4OC42MDlMMTI0LjM3NiAxMDEuMzc2QzEyMC4xMTggMTA1LjgxOCAxMTYuMzM1IDExMC43MTIgMTEzLjExIDExNi4wMzlMMTEyIDExNC4zOTFaTTk2IDE0MEM3OC4zMjYgMTQwIDY0IDEyNS42NzQgNjQgMTA4Vjg2QzY0IDY4LjMyNiA3OC4zMjYgNTQgOTYgNTRDMTEzLjY3NCA1NCAxMjggNjguMzI2IDEyOCA4NlYxMDhDMTI4IDEyNS42NzQgMTEzLjY3NCAxNDAgOTYgMTQwWiIgZmlsbD0iIzAwZmZmZiIvPjwvc3ZnPg==",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDUxMiA1MTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9IiMwYTBhMGEiLz48cGF0aCBkPSJNMjU2IDY0QzE3Mi4wOTQgNjQgMTA0IDEzMi4wOTQgMTA0IDIxNkMxMDQgMjk5LjkwNiAxNzIuMDk0IDM2OCAyNTYgMzY4QzMzOS45MDYgMzY4IDQwOCAyOTkuOTA2IDQwOCAyMTZDNDA4IDEzMi4wOTQgMzM5LjkwNiA2NCAyNTYgNjRaTTMwNCAyODhWMjE3LjYwOUMzMzcuNzg5IDIzMy4zMzQgMzY4IDI3Mi42OTYgMzY4IDMxN0MzNjggMzIzLjIyNCAzNjcuMTg0IDMyOS4yNjggMzY1LjY0OCAzMzUuMDQ0TDMwNCAyODhaTTMwNCAzMDQuOTYzVjIzNi4wMzdMMzMxLjY2OCAyNjQuMzY4QzMyMC4zMTEgMjc4LjE3OCAzMTAuMjIzIDI5Mi45NjIgMzAxLjYyOCAzMDguNzcxTDMwNCAzMDQuOTYzWk0yNTYgMzY4QzIwOC44NjkgMzY4IDE3MCAzMjkuMTMxIDE3MCAyODJWMjI4QzE3MCAxODAuODY5IDIwOC44NjkgMTQyIDI1NiAxNDJDMzAzLjEzMSAxNDIgMzQyIDE4MC44NjkgMzQyIDIyOFYyODJDMzQyIDMyOS4xMzEgMzAzLjEzMSAzNjggMjU2IDM2OFoiIGZpbGw9IiMwMGZmZmYiLz48L3N2Zz4=",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
