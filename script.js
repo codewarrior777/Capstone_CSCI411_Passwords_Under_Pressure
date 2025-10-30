@@ -129,27 +129,39 @@ function generatePassword(length = 12, options = {}) {
 }
 
 // =======================
-// 🎄 CHRISTMAS EGGS SYSTEM - CORREGIDO
+// 🎄 CHRISTMAS EGGS SYSTEM - CORREGIDO Y FUNCIONAL
 // =======================
 
 // CHRISTMAS EGGS - Detect weak and Christmas passwords
 function checkChristmasEggs(password) {
-    if (!password) return false;
+    if (!password || password.length === 0) return false;
+    
+    console.log('🔍 Checking Christmas eggs for:', password);
     
     const christmasEggs = {
         'santa': 'santaMessage',
         'christmas': 'christmasMessage', 
         'navidad': 'christmasMessage',
         'natale': 'christmasMessage',
-        '123456': 'santaMessage',
-        'password': 'santaMessage',
-        'admin': 'santaMessage'
+        '123456': 'commonMessage',
+        'password': 'weakMessage',
+        'admin': 'adminMessage',
+        'letmein': 'letmeinMessage',
+        '2024': 'futureMessage',
+        '2025': 'futureMessage',
+        'present': 'presentMessage',
+        'reindeer': 'reindeerMessage',
+        'snowman': 'snowmanMessage',
+        'winter': 'winterMessage',
+        'newyear': 'newyearMessage'
     };
     
-    const lowerPassword = password.toLowerCase();
+    const lowerPassword = password.toLowerCase().trim();
     
     for (const [key, messageKey] of Object.entries(christmasEggs)) {
-        if (lowerPassword === key || lowerPassword.includes(key)) {
+        if (lowerPassword === key) {
+            console.log('🎄 Christmas egg triggered:', key, '->', messageKey);
+            
             // Usa el sistema de traducciones
             const currentLang = window.currentLanguage || 'en';
             if (translations[currentLang] && translations[currentLang][messageKey]) {
@@ -164,6 +176,8 @@ function checkChristmasEggs(password) {
 }
 
 function showChristmasNotification(message) {
+    console.log('🎅 Showing Christmas notification:', message);
+    
     // Remove any existing notification
     const existingNotification = document.querySelector('.christmas-notification');
     if (existingNotification) {
@@ -188,6 +202,7 @@ function showChristmasNotification(message) {
         animation: snowFall 0.5s ease-in-out;
         max-width: 300px;
         text-align: center;
+        backdrop-filter: blur(10px);
     `;
     
     notification.innerHTML = `🎄 ${message} 🎄`;
@@ -199,6 +214,7 @@ function showChristmasNotification(message) {
 }
 
 function triggerChristmasEffects() {
+    console.log('❄️ Triggering Christmas effects');
     createSnowEffect();
     document.body.style.animation = 'christmasShake 0.5s';
     setTimeout(() => {
@@ -276,7 +292,7 @@ style.textContent = christmasCSS;
 document.head.appendChild(style);
 
 // =======================
-// EVENT LISTENERS AND UI
+// EVENT LISTENERS AND UI - CORREGIDO
 // =======================
 
 // Initialize when DOM is loaded
@@ -286,12 +302,14 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Set global currentLanguage from localStorage
     window.currentLanguage = localStorage.getItem('preferredLanguage') || 'en';
+    console.log('🌍 Current language:', window.currentLanguage);
     
     // Password input handler - MAIN FUNCTION THAT TRIGGERS EVERYTHING
     const passwordInput = document.getElementById('passwordInput');
     if (passwordInput) {
         passwordInput.addEventListener('input', function(e) {
             const password = e.target.value;
+            console.log('📝 Password input:', password);
             
             // Analyze password strength
             const analysis = analyzePasswordStrength(password);
@@ -335,11 +353,24 @@ document.addEventListener('DOMContentLoaded', function() {
         copyBtn.addEventListener('click', function() {
             if (passwordInput && passwordInput.value) {
                 navigator.clipboard.writeText(passwordInput.value).then(() => {
-                    showTempMessage('Password copied to clipboard!');
+                    const currentLang = window.currentLanguage || 'en';
+                    const message = translations[currentLang].copySuccess || 'Password copied!';
+                    showTempMessage(message);
                 });
             }
         });
+        console.log('✅ Copy button listener attached');
     }
+    
+    // TEST: Force test Christmas eggs
+    setTimeout(() => {
+        console.log('💡 TEST: Try these passwords in the tester:');
+        console.log('   - "santa"');
+        console.log('   - "christmas"'); 
+        console.log('   - "123456"');
+        console.log('   - "password"');
+        console.log('   - "admin"');
+    }, 2000);
 });
 
 // Update strength meter visual
@@ -427,3 +458,45 @@ try {
 
 console.log('🎄 Christmas Eggs System - Loaded and Ready!');
 console.log('💡 Try these passwords: "santa", "christmas", "123456", "password"');
+
+// =======================
+// MATRIX RAIN ANIMATION
+// =======================
+
+function createMatrixRain() {
+    const container = document.getElementById('matrixRain');
+    if (!container) return;
+    
+    for (let i = 0; i < 50; i++) {
+        setTimeout(() => {
+            createMatrixColumn(container);
+        }, i * 200);
+    }
+}
+
+function createMatrixColumn(container) {
+    const column = document.createElement('div');
+    column.className = 'matrix-column';
+    column.style.left = Math.random() * 100 + '%';
+    column.style.animationDuration = (Math.random() * 10 + 5) + 's';
+    
+    // Add random numbers
+    const numbers = '0123456789';
+    for (let i = 0; i < 20; i++) {
+        const char = document.createElement('div');
+        char.textContent = numbers[Math.floor(Math.random() * numbers.length)];
+        char.style.animationDelay = (i * 0.2) + 's';
+        column.appendChild(char);
+    }
+    
+    container.appendChild(column);
+    
+    // Remove after animation
+    setTimeout(() => {
+        column.remove();
+    }, 15000);
+}
+
+// Initialize matrix rain
+setTimeout(createMatrixRain, 1000);
+setInterval(createMatrixRain, 20000);
