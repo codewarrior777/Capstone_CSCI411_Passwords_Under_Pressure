@@ -41,7 +41,15 @@
 
     <header>
         <nav>
-            <h1>🔐 Passwords Under Pressure</h1>
+            <h1 data-translate="title">🔐 Passwords Under Pressure</h1>
+            <!-- Language Selector -->
+            <div class="language-selector">
+                <select id="languageSelector" onchange="setLanguage(this.value)">
+                    <option value="en">🇺🇸 English</option>
+                    <option value="es">🇪🇸 Español</option>
+                    <option value="it">🇮🇹 Italiano</option>
+                </select>
+            </div>
             <ul>
                 <li><a href="#home">Home</a></li>
                 <li><a href="#experiment">Tester</a></li>
@@ -55,9 +63,9 @@
 
     <section id="home" class="hero">
         <div class="hero-content">
-            <h2>Why Password Complexity Still Matters</h2>
+            <h2 data-translate="subtitle">Advanced Password Security Analysis</h2>
             <p>Exploring the critical role of password strength in modern cybersecurity defenses</p>
-            <button onclick="location.href='#experiment'">See the Experiment →</button>
+            <button onclick="location.href='#experiment'" data-translate="ctaButton">Start Testing →</button>
         </div>
     </section>
 
@@ -83,12 +91,14 @@
                 <span class="lock-icon">🔒</span>
                 Client-side evaluation only - no data transmitted
             </div>
-            <input type="text" id="passwordInput" placeholder="Test your password strength..." maxlength="100">
+            <input type="text" id="passwordInput" placeholder="Test your password strength..." maxlength="100" data-translate="passwordPlaceholder">
             <div class="strength-meter">
                 <div class="strength-bar" id="strengthBar"></div>
             </div>
-            <div id="crackTime" class="crack-time">Estimated crack time: </div>
+            <div id="crackTime" class="crack-time" data-translate="estimatedCrackTime">Estimated crack time: </div>
             <div id="recommendations" class="recommendations"></div>
+            <button id="generateBtn" data-translate="generatePassword">Generate Secure Password</button>
+            <button id="copyBtn" data-translate="copyPassword">Copy to Clipboard</button>
         </div>
     </section>
 
@@ -311,46 +321,100 @@ hashcat -m 1000 -a 3 hashes.txt ?a?a?a?a?a?a?a?a</code></pre>
         </div>
     </section>
 
+    <footer class="footer-security">
+        <div data-translate="securityNotice">🔒 Secure Connection Established</div>
+        <div>Passwords Under Pressure - Cybersecurity Research Project</div>
+    </footer>
+
+    <script src="translations.js"></script>
     <script src="script.js"></script>
     
     <script>
-        // Crear efecto Matrix Rain con números
-        function createMatrixRain() {
-            const matrixRain = document.getElementById('matrixRain');
-            const characters = '010110100110101010101001011010010110';
+        // Language System
+        let currentLanguage = 'en';
+
+        function setLanguage(lang) {
+            if (translations[lang]) {
+                currentLanguage = lang;
+                applyTranslations();
+                updateLanguageSelector();
+                saveLanguagePreference();
+            }
+        }
+
+        function applyTranslations() {
+            const elements = document.querySelectorAll('[data-translate]');
             
-            for (let i = 0; i < 50; i++) {
-                const column = document.createElement('div');
-                column.className = 'matrix-column';
-                column.style.left = Math.random() * 100 + '%';
-                column.style.animationDuration = (Math.random() * 10 + 5) + 's';
-                column.style.animationDelay = Math.random() * 5 + 's';
-                
-                let text = '';
-                for (let j = 0; j < 25; j++) {
-                    text += characters.charAt(Math.floor(Math.random() * characters.length)) + '<br>';
+            elements.forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[currentLanguage][key]) {
+                    if (element.placeholder) {
+                        element.placeholder = translations[currentLanguage][key];
+                    } else {
+                        element.textContent = translations[currentLanguage][key];
+                    }
                 }
-                column.innerHTML = text;
-                
-                matrixRain.appendChild(column);
+            });
+        }
+
+        function updateLanguageSelector() {
+            const selector = document.getElementById('languageSelector');
+            if (selector) {
+                selector.value = currentLanguage;
             }
         }
 
-        // Crear más partículas dinámicamente
-        function createParticles() {
-            const container = document.querySelector('.particles-container');
-            for (let i = 0; i < 20; i++) {
-                const particle = document.createElement('div');
-                particle.className = 'particle';
-                particle.style.left = Math.random() * 100 + '%';
-                particle.style.animationDuration = (Math.random() * 20 + 10) + 's';
-                particle.style.animationDelay = Math.random() * 5 + 's';
-                container.appendChild(particle);
+        function saveLanguagePreference() {
+            localStorage.setItem('preferredLanguage', currentLanguage);
+        }
+
+        function loadLanguagePreference() {
+            const saved = localStorage.getItem('preferredLanguage');
+            if (saved && translations[saved]) {
+                setLanguage(saved);
             }
         }
 
-        // Inicializar efectos
+        // Initialize language system
         document.addEventListener('DOMContentLoaded', function() {
+            loadLanguagePreference();
+            
+            // Crear efecto Matrix Rain con números
+            function createMatrixRain() {
+                const matrixRain = document.getElementById('matrixRain');
+                const characters = '010110100110101010101001011010010110';
+                
+                for (let i = 0; i < 50; i++) {
+                    const column = document.createElement('div');
+                    column.className = 'matrix-column';
+                    column.style.left = Math.random() * 100 + '%';
+                    column.style.animationDuration = (Math.random() * 10 + 5) + 's';
+                    column.style.animationDelay = Math.random() * 5 + 's';
+                    
+                    let text = '';
+                    for (let j = 0; j < 25; j++) {
+                        text += characters.charAt(Math.floor(Math.random() * characters.length)) + '<br>';
+                    }
+                    column.innerHTML = text;
+                    
+                    matrixRain.appendChild(column);
+                }
+            }
+
+            // Crear más partículas dinámicamente
+            function createParticles() {
+                const container = document.querySelector('.particles-container');
+                for (let i = 0; i < 20; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.animationDuration = (Math.random() * 20 + 10) + 's';
+                    particle.style.animationDelay = Math.random() * 5 + 's';
+                    container.appendChild(particle);
+                }
+            }
+
+            // Inicializar efectos
             createMatrixRain();
             createParticles();
             
@@ -361,5 +425,4 @@ hashcat -m 1000 -a 3 hashes.txt ?a?a?a?a?a?a?a?a</code></pre>
         });
     </script>
 </body>
-
 </html>
