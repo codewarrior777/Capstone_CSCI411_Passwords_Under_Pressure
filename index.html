@@ -330,114 +330,110 @@ hashcat -m 1000 -a 3 hashes.txt ?a?a?a?a?a?a?a?a</code></pre>
     <script src="script.js"></script>
     
     <script>
-        // Language System
-        let currentLanguage = 'en';
-
+        // Sistema de idiomas simplificado y funcional
         function setLanguage(lang) {
-            if (translations[lang]) {
-                currentLanguage = lang;
-                applyTranslations();
-                updateLanguageSelector();
-                saveLanguagePreference();
-            }
-        }
-
-        function applyTranslations() {
-            const elements = document.querySelectorAll('[data-translate]');
-            
-            elements.forEach(element => {
-                const key = element.getAttribute('data-translate');
-                if (translations[currentLanguage][key]) {
-                    if (element.placeholder) {
-                        element.placeholder = translations[currentLanguage][key];
-                    } else {
-                        element.textContent = translations[currentLanguage][key];
-                    }
-                }
-            });
-
-            // Actualizar opciones del select de attack type
-            updateSelectOptions();
-        }
-
-        function updateSelectOptions() {
-            const attackSelect = document.getElementById('attackType');
-            if (attackSelect) {
-                Array.from(attackSelect.options).forEach(option => {
-                    const key = option.getAttribute('data-translate');
-                    if (key && translations[currentLanguage][key]) {
-                        option.textContent = translations[currentLanguage][key];
-                    }
-                });
-            }
-        }
-
-        function updateLanguageSelector() {
-            const selector = document.getElementById('languageSelector');
-            if (selector) {
-                selector.value = currentLanguage;
-            }
-        }
-
-        function saveLanguagePreference() {
-            localStorage.setItem('preferredLanguage', currentLanguage);
-        }
-
-        function loadLanguagePreference() {
-            const saved = localStorage.getItem('preferredLanguage');
-            if (saved && translations[saved]) {
-                setLanguage(saved);
-            }
-        }
-
-        // Initialize language system
-        document.addEventListener('DOMContentLoaded', function() {
-            loadLanguagePreference();
-            
-            // Crear efecto Matrix Rain con números
-            function createMatrixRain() {
-                const matrixRain = document.getElementById('matrixRain');
-                const characters = '010110100110101010101001011010010110';
+            if (typeof translations !== 'undefined' && translations[lang]) {
+                // Guardar preferencia
+                localStorage.setItem('preferredLanguage', lang);
                 
-                for (let i = 0; i < 50; i++) {
-                    const column = document.createElement('div');
-                    column.className = 'matrix-column';
-                    column.style.left = Math.random() * 100 + '%';
-                    column.style.animationDuration = (Math.random() * 10 + 5) + 's';
-                    column.style.animationDelay = Math.random() * 5 + 's';
-                    
-                    let text = '';
-                    for (let j = 0; j < 25; j++) {
-                        text += characters.charAt(Math.floor(Math.random() * characters.length)) + '<br>';
-                    }
-                    column.innerHTML = text;
-                    
-                    matrixRain.appendChild(column);
-                }
+                // Recargar para aplicar cambios
+                location.reload();
+            }
+        }
+
+        // Aplicar idioma al cargar
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar preferencia guardada o usar inglés por defecto
+            const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+            const selector = document.getElementById('languageSelector');
+            
+            if (selector) {
+                selector.value = savedLang;
+            }
+            
+            // Aplicar traducciones si translations existe
+            if (typeof translations !== 'undefined') {
+                applyTranslations(savedLang);
             }
 
-            // Crear más partículas dinámicamente
-            function createParticles() {
-                const container = document.querySelector('.particles-container');
-                for (let i = 0; i < 20; i++) {
-                    const particle = document.createElement('div');
-                    particle.className = 'particle';
-                    particle.style.left = Math.random() * 100 + '%';
-                    particle.style.animationDuration = (Math.random() * 20 + 10) + 's';
-                    particle.style.animationDelay = Math.random() * 5 + 's';
-                    container.appendChild(particle);
-                }
-            }
-
-            // Inicializar efectos
+            // Efectos visuales
             createMatrixRain();
             createParticles();
             
             // Ocultar escudo de seguridad después de 3 segundos
             setTimeout(() => {
-                document.getElementById('securityShield').style.display = 'none';
+                const shield = document.getElementById('securityShield');
+                if (shield) shield.style.display = 'none';
             }, 3000);
         });
+
+        function applyTranslations(lang) {
+            const elements = document.querySelectorAll('[data-translate]');
+            
+            elements.forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang] && translations[lang][key]) {
+                    if (element.placeholder) {
+                        element.placeholder = translations[lang][key];
+                    } else {
+                        element.textContent = translations[lang][key];
+                    }
+                }
+            });
+
+            // Actualizar opciones del select de tipos de ataque
+            updateAttackTypeOptions(lang);
+        }
+
+        function updateAttackTypeOptions(lang) {
+            const attackSelect = document.getElementById('attackType');
+            if (attackSelect && translations[lang]) {
+                Array.from(attackSelect.options).forEach(option => {
+                    const key = option.getAttribute('data-translate');
+                    if (key && translations[lang][key]) {
+                        option.textContent = translations[lang][key];
+                    }
+                });
+            }
+        }
+
+        function createMatrixRain() {
+            const matrixRain = document.getElementById('matrixRain');
+            if (!matrixRain) return;
+            
+            const characters = '010110100110101010101001011010010110';
+            
+            for (let i = 0; i < 50; i++) {
+                const column = document.createElement('div');
+                column.className = 'matrix-column';
+                column.style.left = Math.random() * 100 + '%';
+                column.style.animationDuration = (Math.random() * 10 + 5) + 's';
+                column.style.animationDelay = Math.random() * 5 + 's';
+                
+                let text = '';
+                for (let j = 0; j < 25; j++) {
+                    text += characters.charAt(Math.floor(Math.random() * characters.length)) + '<br>';
+                }
+                column.innerHTML = text;
+                
+                matrixRain.appendChild(column);
+            }
+        }
+
+        function createParticles() {
+            const container = document.querySelector('.particles-container');
+            if (!container) return;
+            
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 20 + 10) + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(particle);
+            }
+        }
     </script>
 </body>
 </html>
+
