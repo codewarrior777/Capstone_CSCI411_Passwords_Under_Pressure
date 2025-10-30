@@ -190,15 +190,15 @@ function showChristmasNotification(message) {
         position: fixed;
         top: 20px;
         right: 20px;
-        background: linear-gradient(45deg, #d50000, #388e3c);
-        color: white;
+        background: linear-gradient(45deg, var(--neon-purple), var(--neon-blue));
+        color: var(--dark-bg);
         padding: 15px 20px;
         border-radius: 10px;
-        border: 2px solid #ffd700;
+        border: 2px solid var(--neon-green);
         font-family: 'Courier New', monospace;
         font-weight: bold;
         z-index: 10000;
-        box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        box-shadow: 0 0 20px var(--neon-green);
         animation: snowFall 0.5s ease-in-out;
         max-width: 300px;
         text-align: center;
@@ -362,6 +362,12 @@ document.addEventListener('DOMContentLoaded', function() {
         console.log('✅ Copy button listener attached');
     }
     
+    // Initialize Advanced Simulator
+    initializeAdvancedSimulator();
+    
+    // Initialize Brute Force Simulator
+    initializeBruteForceSimulator();
+    
     // TEST: Force test Christmas eggs
     setTimeout(() => {
         console.log('💡 TEST: Try these passwords in the tester:');
@@ -415,19 +421,23 @@ function getStrengthClass(strength) {
 
 function showTempMessage(message) {
     const tempMsg = document.createElement('div');
+    tempMsg.className = 'temp-message';
     tempMsg.style.cssText = `
         position: fixed;
         top: 20px;
         left: 50%;
         transform: translateX(-50%);
-        background: #00ff00;
-        color: #000;
-        padding: 10px 20px;
-        border-radius: 20px;
+        background: linear-gradient(45deg, var(--neon-green), var(--neon-blue));
+        color: var(--dark-bg);
+        padding: 12px 25px;
+        border-radius: 25px;
         font-weight: bold;
         z-index: 10000;
-        box-shadow: 0 0 20px #00ff00;
+        box-shadow: 0 0 20px var(--neon-green);
         font-family: 'Courier New', monospace;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
     `;
     tempMsg.textContent = message;
     document.body.appendChild(tempMsg);
@@ -435,6 +445,227 @@ function showTempMessage(message) {
     setTimeout(() => {
         tempMsg.remove();
     }, 2000);
+}
+
+// =======================
+// 🔥 ADVANCED SIMULATOR INTEGRATION
+// =======================
+
+function initializeAdvancedSimulator() {
+    const passwordInput = document.getElementById('advancedPasswordInput');
+    const attackTypeSelect = document.getElementById('advancedAttackType');
+    const startBtn = document.getElementById('startAdvancedAttack');
+    const stopBtn = document.getElementById('stopAdvancedAttack');
+    
+    if (passwordInput && attackTypeSelect) {
+        // Real-time attack preview
+        passwordInput.addEventListener('input', updateAttackPreview);
+        attackTypeSelect.addEventListener('change', updateAttackPreview);
+        
+        console.log('✅ Advanced Simulator UI Initialized');
+    }
+    
+    if (startBtn) {
+        startBtn.addEventListener('click', function() {
+            if (window.advancedSimulator) {
+                window.advancedSimulator.startAttack();
+                startBtn.disabled = true;
+                stopBtn.disabled = false;
+            }
+        });
+    }
+    
+    if (stopBtn) {
+        stopBtn.addEventListener('click', function() {
+            if (window.advancedSimulator) {
+                window.advancedSimulator.stopAttack();
+                startBtn.disabled = false;
+                stopBtn.disabled = true;
+            }
+        });
+    }
+}
+
+function updateAttackPreview() {
+    const password = document.getElementById('advancedPasswordInput').value;
+    const attackType = document.getElementById('advancedAttackType').value;
+    
+    if (!password) {
+        resetAttackPreview();
+        return;
+    }
+    
+    if (window.advancedSimulator) {
+        const estimatedTime = window.advancedSimulator.estimateCrackTime(password, attackType);
+        const config = window.advancedSimulator.attackConfigs[attackType];
+        
+        document.getElementById('estimatedTime').textContent = estimatedTime;
+        document.getElementById('attackSpeed').textContent = config.speed.toLocaleString() + '/sec';
+        document.getElementById('successProbability').textContent = calculateSuccessProbability(password, attackType);
+    }
+}
+
+function resetAttackPreview() {
+    document.getElementById('estimatedTime').textContent = '-';
+    document.getElementById('attackSpeed').textContent = '-';
+    document.getElementById('successProbability').textContent = '-';
+}
+
+function calculateSuccessProbability(password, attackType) {
+    if (!password) return '-';
+    
+    const commonPasswords = [
+        "123456", "password", "12345678", "qwerty", "123456789",
+        "12345", "1234", "111111", "1234567", "dragon"
+    ];
+    
+    if (commonPasswords.includes(password.toLowerCase())) {
+        return "99% (Common password)";
+    }
+    
+    if (password.length <= 6) {
+        return "85% (Very short)";
+    }
+    
+    if (password.length <= 8 && !/[^a-zA-Z]/.test(password)) {
+        return "70% (Letters only)";
+    }
+    
+    if (attackType === 'dictionary' && password.length <= 10) {
+        return "65% (Dictionary vulnerable)";
+    }
+    
+    if (attackType === 'pattern' && /(123|abc|admin|password)/i.test(password)) {
+        return "80% (Pattern detected)";
+    }
+    
+    return "40% (Moderate security)";
+}
+
+// =======================
+// 💥 BRUTE FORCE SIMULATOR INTEGRATION
+// =======================
+
+function initializeBruteForceSimulator() {
+    const startBtn = document.getElementById('startAttack');
+    const passwordInput = document.getElementById('simPassword');
+    
+    if (startBtn && passwordInput) {
+        startBtn.addEventListener('click', function() {
+            startBruteForceSimulation();
+        });
+        console.log('✅ Brute Force Simulator Initialized');
+    }
+}
+
+function startBruteForceSimulation() {
+    const passwordInput = document.getElementById('simPassword');
+    const attackType = document.getElementById('attackType').value;
+    
+    if (!passwordInput || !passwordInput.value) {
+        showTempMessage('⚠️ Please enter a password to test');
+        return;
+    }
+    
+    const password = passwordInput.value;
+    const progressFill = document.getElementById('progressFill');
+    const attemptsCount = document.getElementById('attemptsCount');
+    const timeElapsed = document.getElementById('timeElapsed');
+    const currentAttempt = document.getElementById('currentAttempt');
+    const statusMessage = document.getElementById('statusMessage');
+    const attackLog = document.getElementById('attackLog');
+    
+    // Reset UI
+    progressFill.style.width = '0%';
+    attemptsCount.textContent = '0';
+    timeElapsed.textContent = '0s';
+    currentAttempt.textContent = 'Starting attack...';
+    statusMessage.textContent = 'Simulation in progress';
+    attackLog.innerHTML = '<div class="log-entry">🚀 Starting brute force simulation...</div>';
+    
+    let attempts = 0;
+    let seconds = 0;
+    const startTime = Date.now();
+    
+    // Configuración basada en el tipo de ataque
+    const config = {
+        basic: { speed: 1000, increment: 10 },
+        advanced: { speed: 5000, increment: 50 },
+        cloud: { speed: 20000, increment: 200 }
+    }[attackType] || { speed: 1000, increment: 10 };
+    
+    const simulation = setInterval(() => {
+        attempts += config.increment;
+        seconds = Math.floor((Date.now() - startTime) / 1000);
+        
+        // Update UI
+        progressFill.style.width = `${Math.min((attempts / 10000) * 100, 100)}%`;
+        attemptsCount.textContent = attempts.toLocaleString();
+        timeElapsed.textContent = `${seconds}s`;
+        
+        // Generate fake attempt
+        const attempt = generateBruteForceAttempt(password, attempts);
+        currentAttempt.textContent = `Trying: ${attempt}`;
+        
+        // Simulate password found (random based on progress)
+        if (Math.random() < 0.001 || attempts > 9000) {
+            clearInterval(simulation);
+            progressFill.style.width = '100%';
+            currentAttempt.textContent = `Found: ${password}`;
+            statusMessage.textContent = 'Password cracked!';
+            statusMessage.style.color = 'var(--neon-green)';
+            
+            const logEntry = document.createElement('div');
+            logEntry.className = 'log-entry success';
+            logEntry.textContent = `🎉 PASSWORD CRACKED: ${password} (${attempts} attempts, ${seconds}s)`;
+            attackLog.appendChild(logEntry);
+            
+            showTempMessage('🔓 Password successfully cracked!');
+        }
+        
+        // Add log entry occasionally
+        if (attempts % 1000 === 0) {
+            const logEntry = document.createElement('div');
+            logEntry.className = 'log-entry';
+            logEntry.textContent = `Attempt ${attempts.toLocaleString()}...`;
+            attackLog.appendChild(logEntry);
+            attackLog.scrollTop = attackLog.scrollHeight;
+        }
+        
+    }, 1000 / config.speed);
+    
+    // Stop simulation after 15 seconds max
+    setTimeout(() => {
+        clearInterval(simulation);
+        if (progressFill.style.width !== '100%') {
+            statusMessage.textContent = 'Simulation stopped - password secure';
+            statusMessage.style.color = 'var(--neon-green)';
+            
+            const logEntry = document.createElement('div');
+            logEntry.className = 'log-entry';
+            logEntry.textContent = `🛑 Simulation stopped - password appears secure`;
+            attackLog.appendChild(logEntry);
+        }
+    }, 15000);
+}
+
+function generateBruteForceAttempt(password, attemptNumber) {
+    const patterns = [
+        '123456', 'password', '12345678', 'qwerty', '123456789',
+        'admin', 'welcome', 'monkey', 'dragon', 'master'
+    ];
+    
+    if (attemptNumber < 1000) {
+        return patterns[attemptNumber % patterns.length];
+    }
+    
+    // Generate random attempt for higher numbers
+    const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    let attempt = '';
+    for (let i = 0; i < password.length; i++) {
+        attempt += chars[Math.floor(Math.random() * chars.length)];
+    }
+    return attempt;
 }
 
 // =======================
@@ -458,6 +689,7 @@ try {
 
 console.log('🎄 Christmas Eggs System - Loaded and Ready!');
 console.log('💡 Try these passwords: "santa", "christmas", "123456", "password"');
+console.log('🔥 Advanced Attack Simulator - Integrated!');
 
 // =======================
 // MATRIX RAIN ANIMATION
@@ -500,3 +732,4 @@ function createMatrixColumn(container) {
 // Initialize matrix rain
 setTimeout(createMatrixRain, 1000);
 setInterval(createMatrixRain, 20000);
+
