@@ -35,6 +35,7 @@ const translations = {
         estimatedCrackTime: "Estimated crack time",
         generatePassword: "Generate Secure Password",
         copyPassword: "Copy to Clipboard",
+        copySuccess: "Password copied to clipboard!",
         
         // Strength Levels
         weak: "Weak",
@@ -144,7 +145,17 @@ const translations = {
         
         // Christmas Eggs
         santaMessage: `🎅 Santa says: "This password is as predictable as my Christmas Eve route!"`,
-        christmasMessage: "🎄 Merry Christmas! Hope you don't get hacked during the holidays with this password."
+        christmasMessage: "🎄 Merry Christmas! Hope you don't get hacked during the holidays with this password.",
+        presentMessage: "🎁 This password is a gift to hackers!",
+        futureMessage: "🔮 Even in 2025, this password won't be secure!",
+        reindeerMessage: "🦌 This password is weaker than Rudolph's nose!",
+        snowmanMessage: "⛄ This password will melt faster than a snowman!",
+        commonMessage: "⚠️ This is one of the most common passwords worldwide!",
+        weakMessage: "💀 This password is security suicide!",
+        adminMessage: "🚨 'admin' is hacker's favorite word!",
+        letmeinMessage: "🔓 'letmein' literally invites hackers in!",
+        winterMessage: "❄️ This password is as fragile as winter ice!",
+        newyearMessage: "🎆 New year, same weak password? Time to change!"
     },
     
     es: {
@@ -182,6 +193,7 @@ const translations = {
         estimatedCrackTime: "Tiempo estimado de hackeo",
         generatePassword: "Generar Contraseña Segura",
         copyPassword: "Copiar al Portapapeles",
+        copySuccess: "¡Contraseña copiada al portapapeles!",
         
         // Strength Levels
         weak: "Débil",
@@ -291,7 +303,17 @@ const translations = {
         
         // Christmas Eggs
         santaMessage: `🎅 Santa dice: "¡Esta contraseña es tan predecible como mi ruta en Nochebuena!"`,
-        christmasMessage: "🎄 ¡Feliz Navidad! Ojalá no te hackeen durante las fiestas con esta contraseña."
+        christmasMessage: "🎄 ¡Feliz Navidad! Ojalá no te hackeen durante las fiestas con esta contraseña.",
+        presentMessage: "🎁 ¡Esta contraseña es un regalo para los hackers!",
+        futureMessage: "🔮 ¡Ni en 2025 esta contraseña será segura!",
+        reindeerMessage: "🦌 ¡Esta contraseña es más débil que la nariz de Rudolph!",
+        snowmanMessage: "⛄ ¡Esta contraseña se derretirá más rápido que un muñeco de nieve!",
+        commonMessage: "⚠️ ¡Esta es una de las contraseñas más comunes del mundo!",
+        weakMessage: "💀 ¡Esta contraseña es un suicidio de seguridad!",
+        adminMessage: "🚨 ¡'admin' es la palabra favorita de los hackers!",
+        letmeinMessage: "🔓 ¡'letmein' literalmente invita a los hackers!",
+        winterMessage: "❄️ ¡Esta contraseña es tan frágil como el hielo invernal!",
+        newyearMessage: "🎆 ¿Año nuevo, misma contraseña débil? ¡Es hora de cambiar!"
     },
     
     it: {
@@ -329,6 +351,7 @@ const translations = {
         estimatedCrackTime: "Tempo stimato di cracking",
         generatePassword: "Genera Password Sicura",
         copyPassword: "Copia negli Appunti",
+        copySuccess: "Password copiata negli appunti!",
         
         // Strength Levels
         weak: "Debole",
@@ -359,7 +382,7 @@ const translations = {
         hardware: "Hardware",
         hardwareDesc: "GPU RTX 4090",
         attackMethods: "Metodi di Attacco",
-        attackMethodsDesc: "Dizionario, Basato su regole, Forza bruta",
+        attackMethodsDesc: "Dizionario, Basato su reglie, Forza bruta",
         hashTypes: "Tipi di Hash",
         hashTypesDesc: "NTLM, MD5, SHA-256",
         wordlists: "Liste di parole",
@@ -438,6 +461,16 @@ const translations = {
         
         // Christmas Eggs
         santaMessage: `🎅 Babbo Natale dice: "Questa password è prevedibile come il mio percorso la vigilia di Natale!"`,
-        christmasMessage: "🎄 Buon Natale! Spero che non ti hackerino durante le feste con questa password."
+        christmasMessage: "🎄 Buon Natale! Spero che non ti hackerino durante le feste con questa password.",
+        presentMessage: "🎁 Questa password è un regalo per gli hacker!",
+        futureMessage: "🔮 Neanche nel 2025 questa password sarà sicura!",
+        reindeerMessage: "🦌 Questa password è più debole del naso di Rudolph!",
+        snowmanMessage: "⛄ Questa password si scioglierà più velocemente di un pupazzo di neve!",
+        commonMessage: "⚠️ Questa è una delle password più comuni al mondo!",
+        weakMessage: "💀 Questa password è un suicidio di sicurezza!",
+        adminMessage: "🚨 'admin' è la parola preferita degli hacker!",
+        letmeinMessage: "🔓 'letmein' invita letteralmente gli hacker!",
+        winterMessage: "❄️ Questa password è fragile come il ghiaccio invernale!",
+        newyearMessage: "🎆 Anno nuovo, stessa password debole? È ora di cambiare!"
     }
 };
