@@ -211,52 +211,52 @@ hashcat -m 1000 -a 3 hashes.txt ?a?a?a?a?a?a?a?a</code></pre>
     <!-- Advanced Attack Simulator Section -->
     <section id="advanced-simulator" class="advanced-simulator-section">
         <div class="container">
-            <h2>🔥 Advanced Attack Simulator</h2>
+            <h2 data-translate="advancedSimulatorTitle">🔥 Advanced Attack Simulator</h2>
             <div class="security-warning">
                 <span class="warning-icon">⚠️</span>
-                <span>ADVANCED SIMULATION - Educational purposes only</span>
+                <span data-translate="advancedSimulatorWarning">ADVANCED SIMULATION - Educational purposes only</span>
             </div>
             
             <div class="advanced-simulator-container">
                 <div class="simulator-controls">
                     <div class="control-group">
-                        <label for="advancedPasswordInput">Target Password:</label>
-                        <input type="text" id="advancedPasswordInput" placeholder="Enter password to simulate advanced attack..." maxlength="50">
+                        <label for="advancedPasswordInput" data-translate="advancedTestPassword">Target Password:</label>
+                        <input type="text" id="advancedPasswordInput" placeholder="Enter password to simulate advanced attack..." maxlength="50" data-translate="advancedPasswordPlaceholder">
                     </div>
                     
                     <div class="control-group">
-                        <label for="advancedAttackType">Attack Method:</label>
+                        <label for="advancedAttackType" data-translate="advancedAttackType">Attack Method:</label>
                         <select id="advancedAttackType">
-                            <option value="dictionary">Dictionary Attack (rockyou.txt + rules)</option>
-                            <option value="bruteForce">Brute Force (Incremental)</option>
-                            <option value="hybrid">Hybrid Attack (Dictionary + mutations)</option>
-                            <option value="pattern">Pattern Attack (Common sequences)</option>
+                            <option value="dictionary" data-translate="dictionaryAttack">Dictionary Attack (rockyou.txt + rules)</option>
+                            <option value="bruteForce" data-translate="bruteForceAttack">Brute Force (Incremental)</option>
+                            <option value="hybrid" data-translate="hybridAttack">Hybrid Attack (Dictionary + mutations)</option>
+                            <option value="pattern" data-translate="patternAttack">Pattern Attack (Common sequences)</option>
                         </select>
                     </div>
 
                     <div class="attack-info">
-                        <h4>⚡ Attack Preview</h4>
+                        <h4 data-translate="attackPreview">⚡ Attack Preview</h4>
                         <div id="attackPreview" class="attack-preview">
                             <div class="preview-item">
-                                <span class="preview-label">Estimated Time:</span>
+                                <span class="preview-label" data-translate="estimatedTime">Estimated Time:</span>
                                 <span id="estimatedTime">-</span>
                             </div>
                             <div class="preview-item">
-                                <span class="preview-label">Attack Speed:</span>
+                                <span class="preview-label" data-translate="attackSpeed">Attack Speed:</span>
                                 <span id="attackSpeed">-</span>
                             </div>
                             <div class="preview-item">
-                                <span class="preview-label">Success Probability:</span>
+                                <span class="preview-label" data-translate="successProbability">Success Probability:</span>
                                 <span id="successProbability">-</span>
                             </div>
                         </div>
                     </div>
 
                     <div class="simulator-buttons">
-                        <button id="startAdvancedAttack" class="attack-btn advanced-btn">
+                        <button id="startAdvancedAttack" class="attack-btn advanced-btn" data-translate="launchAdvancedAttack">
                             🚀 Launch Advanced Attack
                         </button>
-                        <button id="stopAdvancedAttack" class="stop-btn" disabled>
+                        <button id="stopAdvancedAttack" class="stop-btn" disabled data-translate="stopAttack">
                             ⏹️ Stop Attack
                         </button>
                     </div>
@@ -266,7 +266,7 @@ hashcat -m 1000 -a 3 hashes.txt ?a?a?a?a?a?a?a?a</code></pre>
                     <!-- Attack Progress -->
                     <div class="attack-progress advanced-progress">
                         <div class="progress-header">
-                            <h4>🔥 Attack in Progress</h4>
+                            <h4 data-translate="attackInProgress">🔥 Attack in Progress</h4>
                             <div id="advancedAttackStats" class="attack-stats"></div>
                         </div>
                         <div class="progress-bar advanced-bar">
@@ -276,7 +276,7 @@ hashcat -m 1000 -a 3 hashes.txt ?a?a?a?a?a?a?a?a</code></pre>
 
                     <!-- Real-time Attempt Display -->
                     <div class="password-display advanced-display">
-                        <div class="current-attempt" id="advancedCurrentAttempt">
+                        <div class="current-attempt" id="advancedCurrentAttempt" data-translate="currentAttempt">
                             Waiting for attack start...
                         </div>
                         <div class="status-message" id="advancedStatus">
@@ -286,7 +286,7 @@ hashcat -m 1000 -a 3 hashes.txt ?a?a?a?a?a?a?a?a</code></pre>
 
                     <!-- Attack Log -->
                     <div class="attack-log advanced-log" id="advancedAttackLog">
-                        <div class="log-entry">🔧 Advanced Attack Simulator Initialized</div>
+                        <div class="log-entry" data-translate="attackLog">🔧 Advanced Attack Simulator Initialized</div>
                         <div class="log-entry">💡 Enter a password and select attack method</div>
                     </div>
                 </div>
@@ -510,12 +510,25 @@ hashcat -m 1000 -a 3 hashes.txt ?a?a?a?a?a?a?a?a</code></pre>
 
             // Actualizar opciones del select de tipos de ataque
             updateAttackTypeOptions(lang);
+            updateAdvancedAttackTypeOptions(lang);
         }
 
         function updateAttackTypeOptions(lang) {
             const attackSelect = document.getElementById('attackType');
             if (attackSelect && translations[lang]) {
                 Array.from(attackSelect.options).forEach(option => {
+                    const key = option.getAttribute('data-translate');
+                    if (key && translations[lang][key]) {
+                        option.textContent = translations[lang][key];
+                    }
+                });
+            }
+        }
+
+        function updateAdvancedAttackTypeOptions(lang) {
+            const advancedAttackSelect = document.getElementById('advancedAttackType');
+            if (advancedAttackSelect && translations[lang]) {
+                Array.from(advancedAttackSelect.options).forEach(option => {
                     const key = option.getAttribute('data-translate');
                     if (key && translations[lang][key]) {
                         option.textContent = translations[lang][key];
