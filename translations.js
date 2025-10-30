@@ -14,6 +14,7 @@ const translations = {
         navTester: "Tester",
         navMethodology: "Methodology",
         navSimulator: "Simulator",
+        navAdvanced: "Advanced",
         navSolutions: "Solutions",
         navAbout: "About",
         
@@ -96,6 +97,26 @@ const translations = {
         readyText: "Ready to simulate attack",
         attackReady: "Attack simulation ready",
         
+        // Advanced Simulator
+        advancedSimulatorTitle: "🔥 Advanced Attack Simulator",
+        advancedSimulatorWarning: "ADVANCED SIMULATION - Educational purposes only",
+        advancedTestPassword: "Target Password",
+        advancedPasswordPlaceholder: "Enter password to simulate advanced attack...",
+        advancedAttackType: "Attack Method",
+        dictionaryAttack: "Dictionary Attack (rockyou.txt + rules)",
+        bruteForceAttack: "Brute Force (Incremental)",
+        hybridAttack: "Hybrid Attack (Dictionary + mutations)",
+        patternAttack: "Pattern Attack (Common sequences)",
+        launchAdvancedAttack: "🚀 Launch Advanced Attack",
+        stopAttack: "⏹️ Stop Attack",
+        attackInProgress: "🔥 Attack in Progress",
+        attackPreview: "⚡ Attack Preview",
+        estimatedTime: "Estimated Time",
+        attackSpeed: "Attack Speed",
+        successProbability: "Success Probability",
+        currentAttempt: "Current Attempt",
+        attackLog: "Attack Log",
+        
         // Results
         resultsTitle: "Cracking Time Results",
         second: "second",
@@ -172,6 +193,7 @@ const translations = {
         navTester: "Probador",
         navMethodology: "Metodología",
         navSimulator: "Simulador",
+        navAdvanced: "Avanzado",
         navSolutions: "Soluciones",
         navAbout: "Acerca de",
         
@@ -254,6 +276,26 @@ const translations = {
         readyText: "Listo para simular ataque",
         attackReady: "Simulación de ataque lista",
         
+        // Advanced Simulator
+        advancedSimulatorTitle: "🔥 Simulador de Ataque Avanzado",
+        advancedSimulatorWarning: "SIMULACIÓN AVANZADA - Solo fines educativos",
+        advancedTestPassword: "Contraseña Objetivo",
+        advancedPasswordPlaceholder: "Ingresa contraseña para simular ataque avanzado...",
+        advancedAttackType: "Método de Ataque",
+        dictionaryAttack: "Ataque por Diccionario (rockyou.txt + reglas)",
+        bruteForceAttack: "Fuerza Bruta (Incremental)",
+        hybridAttack: "Ataque Híbrido (Diccionario + mutaciones)",
+        patternAttack: "Ataque por Patrones (Secuencias comunes)",
+        launchAdvancedAttack: "🚀 Lanzar Ataque Avanzado",
+        stopAttack: "⏹️ Detener Ataque",
+        attackInProgress: "🔥 Ataque en Progreso",
+        attackPreview: "⚡ Vista Previa del Ataque",
+        estimatedTime: "Tiempo Estimado",
+        attackSpeed: "Velocidad de Ataque",
+        successProbability: "Probabilidad de Éxito",
+        currentAttempt: "Intento Actual",
+        attackLog: "Registro de Ataque",
+        
         // Results
         resultsTitle: "Resultados de Tiempo de Cracking",
         second: "segundo",
@@ -330,6 +372,7 @@ const translations = {
         navTester: "Tester",
         navMethodology: "Metodologia",
         navSimulator: "Simulatore",
+        navAdvanced: "Avanzato",
         navSolutions: "Soluzioni",
         navAbout: "Informazioni",
         
@@ -382,7 +425,7 @@ const translations = {
         hardware: "Hardware",
         hardwareDesc: "GPU RTX 4090",
         attackMethods: "Metodi di Attacco",
-        attackMethodsDesc: "Dizionario, Basato su reglie, Forza bruta",
+        attackMethodsDesc: "Dizionario, Basato su regole, Forza bruta",
         hashTypes: "Tipi di Hash",
         hashTypesDesc: "NTLM, MD5, SHA-256",
         wordlists: "Liste di parole",
@@ -411,6 +454,26 @@ const translations = {
         waitingText: "In attesa di iniziare...",
         readyText: "Pronto per simulare attacco",
         attackReady: "Simulazione attacco pronta",
+        
+        // Advanced Simulator
+        advancedSimulatorTitle: "🔥 Simulatore di Attacco Avanzato",
+        advancedSimulatorWarning: "SIMULAZIONE AVANZATA - Solo scopi educativi",
+        advancedTestPassword: "Password Target",
+        advancedPasswordPlaceholder: "Inserisci password per simulare attacco avanzato...",
+        advancedAttackType: "Metodo di Attacco",
+        dictionaryAttack: "Attacco Dizionario (rockyou.txt + regole)",
+        bruteForceAttack: "Forza Bruta (Incrementale)",
+        hybridAttack: "Attacco Ibrido (Dizionario + mutazioni)",
+        patternAttack: "Attacco Pattern (Sequenze comuni)",
+        launchAdvancedAttack: "🚀 Lancia Attacco Avanzato",
+        stopAttack: "⏹️ Ferma Attacco",
+        attackInProgress: "🔥 Attacco in Corso",
+        attackPreview: "⚡ Anteprima Attacco",
+        estimatedTime: "Tempo Stimato",
+        attackSpeed: "Velocità Attacco",
+        successProbability: "Probabilità Successo",
+        currentAttempt: "Tentativo Corrente",
+        attackLog: "Registro Attacco",
         
         // Results
         resultsTitle: "Risultati Tempi di Cracking",
