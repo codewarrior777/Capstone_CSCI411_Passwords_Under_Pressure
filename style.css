@@ -222,9 +222,9 @@ button {
     background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
     color: var(--dark-bg);
     border: none;
-    padding: 18px 45px;
-    font-size: 1.2rem;
-    border-radius: 35px;
+    padding: 15px 35px;
+    font-size: 1.1rem;
+    border-radius: 30px;
     cursor: pointer;
     transition: all 0.3s ease;
     font-weight: 700;
@@ -232,6 +232,7 @@ button {
     text-transform: uppercase;
     position: relative;
     overflow: hidden;
+    font-family: 'Courier New', monospace;
     -webkit-user-select: none;
     user-select: none;
 }
@@ -415,7 +416,6 @@ button:hover {
     font-family: 'Courier New', monospace;
     -webkit-user-select: text;
     user-select: text;
-    max-length: 100;
 }
 
 #passwordInput:focus {
@@ -468,33 +468,37 @@ button:hover {
     100% { transform: translateX(100%); }
 }
 
-/* Strength meter classes - CORREGIDO */
+/* Strength meter classes - MEJORADO */
 .strength-bar.weak { 
     background: linear-gradient(45deg, #ff2a6d, #ff6b6b);
     width: 25%; 
+    box-shadow: 0 0 10px rgba(255, 42, 109, 0.5);
 }
 
 .strength-bar.medium { 
     background: linear-gradient(45deg, #f59e0b, #fbbf24);
     width: 50%; 
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
 }
 
 .strength-bar.strong { 
     background: linear-gradient(45deg, #10b981, #34d399);
     width: 75%; 
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
 }
 
 .strength-bar.very-strong { 
-    background: linear-gradient(45deg, #00f3ff, #b967ff);
+    background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
     width: 100%; 
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.6);
 }
 
 .crack-time {
     font-size: 1.3rem;
     margin: 2rem 0;
     font-weight: bold;
-    color: var(--neon-blue);
-    text-shadow: var(--text-glow);
+    color: var(--neon-green);
+    text-shadow: 0 0 10px var(--neon-green);
     font-family: 'Courier New', monospace;
     cursor: default;
 }
@@ -502,13 +506,66 @@ button:hover {
 .recommendations {
     margin-top: 2rem;
     text-align: left;
-    background: rgba(10, 10, 20, 0.6);
+    background: rgba(10, 10, 20, 0.8);
     padding: 2rem;
     border-radius: 15px;
-    border: 1px solid rgba(0, 243, 255, 0.2);
+    border: 1px solid rgba(0, 243, 255, 0.3);
     font-family: 'Courier New', monospace;
     -webkit-user-select: none;
     user-select: none;
+}
+
+.recommendations h4 {
+    color: var(--neon-blue);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    text-shadow: 0 0 5px var(--neon-blue);
+}
+
+.recommendations ul {
+    list-style: none;
+    color: #b8b8ff;
+}
+
+.recommendations li {
+    margin-bottom: 0.8rem;
+    padding-left: 1.5rem;
+    position: relative;
+    cursor: default;
+}
+
+.recommendations li::before {
+    content: '🔒';
+    position: absolute;
+    left: 0;
+    color: var(--neon-green);
+    font-size: 0.8rem;
+}
+
+/* Botones del password tester mejorados */
+#generateBtn, #copyBtn {
+    background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+    color: var(--dark-bg);
+    border: none;
+    padding: 12px 25px;
+    font-size: 1rem;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 700;
+    margin: 5px;
+    font-family: 'Courier New', monospace;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+#generateBtn:hover, #copyBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+        0 8px 20px rgba(0, 243, 255, 0.4),
+        0 0 15px rgba(185, 103, 255, 0.3);
 }
 
 /* SECURITY: Security Shield Overlay */
@@ -630,25 +687,6 @@ button:hover {
     0%, 100% { transform: translateX(0); }
     25% { transform: translateX(-10px); }
     75% { transform: translateX(10px); }
-}
-
-/* SECURITY: Protected sections */
-.protected-section {
-    position: relative;
-}
-
-.protected-section::after {
-    content: '🔒 SECURE';
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    background: var(--neon-green);
-    color: var(--dark-bg);
-    padding: 5px 10px;
-    border-radius: 15px;
-    font-size: 0.7rem;
-    font-weight: 700;
-    font-family: 'Courier New', monospace;
 }
 
 /* Partículas Futuristas */
@@ -972,7 +1010,6 @@ button:hover {
     transition: all 0.3s ease;
     -webkit-user-select: text;
     user-select: text;
-    max-length: 50;
 }
 
 .control-group input:focus,
@@ -1238,7 +1275,7 @@ button:hover {
     width: 60%; 
 }
 .bar-fill.very-strong { 
-    background: linear-gradient(45deg, #00f3ff, #b967ff);
+    background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
     width: 95%; 
 }
 
@@ -1521,25 +1558,6 @@ button:hover {
     cursor: default;
 }
 
-/* SECURITY: Anti-tamper measures */
-.anti-tamper {
-    position: relative;
-}
-
-.anti-tamper::before {
-    content: '⚡';
-    position: absolute;
-    top: -5px;
-    right: -5px;
-    background: var(--neon-red);
-    color: var(--dark-bg);
-    padding: 3px 6px;
-    border-radius: 10px;
-    font-size: 0.6rem;
-    font-weight: 700;
-    z-index: 10;
-}
-
 /* SECURITY: Protected footer */
 .footer-security {
     background: rgba(10, 10, 15, 0.95);
@@ -1562,8 +1580,14 @@ button:hover {
 }
 
 /* ======================= */
-/* 🎄 CHRISTMAS EGGS STYLES */
+/* 🎄 CHRISTMAS EGGS STYLES - MEJORADO */
 /* ======================= */
+
+@keyframes christmasShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
 
 @keyframes snowFall {
     0% { 
@@ -1582,35 +1606,48 @@ button:hover {
     }
 }
 
-@keyframes christmasShake {
-    0%, 100% { 
-        transform: translateX(0); 
-    }
-    25% { 
-        transform: translateX(-5px); 
-    }
-    75% { 
-        transform: translateX(5px); 
-    }
-}
-
 .christmas-notification {
     position: fixed;
     top: 20px;
     right: 20px;
-    background: linear-gradient(45deg, #d50000, #388e3c);
-    color: white;
+    background: linear-gradient(45deg, var(--neon-purple), var(--neon-blue));
+    color: var(--dark-bg);
     padding: 15px 20px;
     border-radius: 10px;
-    border: 2px solid #ffd700;
+    border: 2px solid var(--neon-green);
     font-family: 'Courier New', monospace;
     font-weight: bold;
     z-index: 10000;
-    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    box-shadow: 0 0 20px var(--neon-green);
     animation: snowFall 0.5s ease-in-out;
     max-width: 300px;
     text-align: center;
     backdrop-filter: blur(10px);
+    font-size: 0.9rem;
+}
+
+/* ======================= */
+/* 💬 TEMP MESSAGE STYLES - MEJORADO */
+/* ======================= */
+
+.temp-message {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(45deg, var(--neon-green), var(--neon-blue));
+    color: var(--dark-bg);
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    z-index: 10000;
+    box-shadow: 0 0 20px var(--neon-green);
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    -webkit-user-select: none;
+    user-select: none;
 }
 
 /* RESPONSIVE PARA MÓVIL */
@@ -1742,56 +1779,9 @@ button:hover {
     }
 }
 
-/* Additional Cyberpunk Effects */
-.hologram-effect {
-    position: relative;
-    overflow: hidden;
-}
-
-.hologram-effect::after {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -60%;
-    width: 20%;
-    height: 200%;
-    background: rgba(255, 255, 255, 0.3);
-    transform: rotate(30deg);
-    animation: hologramScan 3s infinite linear;
-}
-
-@keyframes hologramScan {
-    0% { left: -60%; }
-    100% { left: 120%; }
-}
-
-/* Data Stream Enhancement */
-.data-stream-enhanced {
-    position: relative;
-    background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.1), transparent);
-    border-left: 3px solid var(--neon-blue);
-    padding: 1rem;
-    margin: 1rem 0;
-    font-family: 'Courier New', monospace;
-    -webkit-user-select: none;
-    user-select: none;
-}
-
 /* Smooth scrolling */
 html {
     scroll-behavior: smooth;
-}
-
-/* Blinking cursor for data streams */
-.blinking-cursor {
-    animation: blink 1s infinite;
-    -webkit-user-select: none;
-    user-select: none;
-}
-
-@keyframes blink {
-    0%, 50% { opacity: 1; }
-    51%, 100% { opacity: 0; }
 }
 
 /* SECURITY: Debug protection */
@@ -1814,4 +1804,5 @@ html {
         font-family: 'Courier New', monospace;
     }
 }
+
 
