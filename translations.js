@@ -11,6 +11,7 @@ const translations = {
         copyPassword: "Copy to Clipboard",
         passwordStrength: "Password Strength",
         estimatedCrackTime: "Estimated crack time",
+        passwordPlaceholder: "Test your password strength...",
         
         // Strength Levels
         weak: "Weak",
@@ -44,6 +45,7 @@ const translations = {
         copyPassword: "Copiar al Portapapeles",
         passwordStrength: "Fortaleza de Contraseña",
         estimatedCrackTime: "Tiempo estimado de hackeo",
+        passwordPlaceholder: "Prueba la fortaleza de tu contraseña...",
         
         // Strength Levels
         weak: "Débil",
@@ -64,5 +66,39 @@ const translations = {
         
         // Footer
         securityNotice: "🔒 Conexión Segura Establecida"
+    },
+    
+    it: {
+        // Hero Section
+        title: "Password Sotto Pressione",
+        subtitle: "Analisi Avanzata della Sicurezza delle Password",
+        ctaButton: "Inizia il Test",
+        
+        // Password Generator
+        generatePassword: "Genera Password Sicura",
+        copyPassword: "Copia negli Appunti",
+        passwordStrength: "Forza della Password",
+        estimatedCrackTime: "Tempo stimato di cracking",
+        passwordPlaceholder: "Testa la forza della tua password...",
+        
+        // Strength Levels
+        weak: "Debole",
+        medium: "Medio",
+        strong: "Forte",
+        veryStrong: "Molto Forte",
+        
+        // Recommendations
+        recommendations: "Raccomandazioni",
+        useSpecialChars: "Usa caratteri speciali",
+        useUppercase: "Usa lettere maiuscole",
+        useNumbers: "Usa numeri",
+        minLength: "Usa almeno 8 caratteri",
+        
+        // Christmas Eggs in italiano
+        santaMessage: `🎅 Babbo Natale dice: "Questa password è prevedibile come il mio percorso la vigilia di Natale!"`,
+        christmasMessage: "🎄 Buon Natale! Spero che non ti hackerino durante le feste con questa password.",
+        
+        // Footer
+        securityNotice: "🔒 Connessione Sicura Stabilita"
     }
 };
