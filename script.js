@@ -67,10 +67,10 @@ function analyzePasswordStrength(password) {
     else crackTime = 'centuries';
     
     // Recommendations
-    if (password.length < 8) recommendations.push('Use at least 8 characters');
-    if (!/[A-Z]/.test(password)) recommendations.push('Add uppercase letters');
-    if (!/[0-9]/.test(password)) recommendations.push('Add numbers');
-    if (!/[^a-zA-Z0-9]/.test(password)) recommendations.push('Add special characters');
+    if (password.length < 8) recommendations.push(translations[currentLanguage].minLength);
+    if (!/[A-Z]/.test(password)) recommendations.push(translations[currentLanguage].useUppercase);
+    if (!/[0-9]/.test(password)) recommendations.push(translations[currentLanguage].useNumbers);
+    if (!/[^a-zA-Z0-9]/.test(password)) recommendations.push(translations[currentLanguage].useSpecialChars);
     if (/(123|abc)/i.test(password)) recommendations.push('Avoid sequential patterns');
     
     return {
@@ -131,26 +131,31 @@ function generatePassword(length = 12, options = {}) {
 // CHRISTMAS EGGS - Detect weak and Christmas passwords
 function checkChristmasEggs(password) {
     const christmasEggs = {
-        'santa': '🎅 Santa says: "This password is as predictable as my Christmas Eve route!"',
-        'christmas': '🎄 Merry Christmas! Hope you don\'t get hacked during the holidays with this password.',
-        'present': '🎁 This "present" you\'re giving to hackers on a silver platter.',
-        '2024': '⛄ The year as a password? At least it\'s current! But still weak.',
-        '2025': '🎆 Thinking ahead! But this password is still too predictable.',
-        'reindeer': '🦌 Rudolph could hack this password with his red nose.',
-        'snowman': '☃️ This password melts faster than a snowman in summer.',
-        '123456': '🎯 This password is hackers\' favorite Christmas gift!',
-        'password': '🍪 Weaker than a gingerbread cookie!',
-        'admin': '🔔 "Admin" is about as secure as leaving presents under the tree unwatched.',
-        'letmein': '🎁 "Let me in" is exactly what hackers say when they see this password.',
-        'winter': '❄️ This password is as cold and predictable as a winter morning.',
-        'newyear': '🎆 "New Year" but same old weak password strategy!'
+        'santa': 'santaMessage',
+        'christmas': 'christmasMessage', 
+        'present': 'presentMessage',
+        '2024': 'yearMessage',
+        '2025': 'futureMessage',
+        'reindeer': 'reindeerMessage',
+        'snowman': 'snowmanMessage',
+        '123456': 'commonMessage',
+        'password': 'weakMessage',
+        'admin': 'adminMessage',
+        'letmein': 'letmeinMessage',
+        'winter': 'winterMessage',
+        'newyear': 'newyearMessage'
     };
     
     if (christmasEggs[password.toLowerCase()]) {
-        const message = christmasEggs[password.toLowerCase()];
-        showChristmasNotification(message);
-        triggerChristmasEffects();
-        return true;
+        const messageKey = christmasEggs[password.toLowerCase()];
+        
+        // Usa el sistema de traducciones
+        if (translations[currentLanguage][messageKey]) {
+            const message = translations[currentLanguage][messageKey];
+            showChristmasNotification(message);
+            triggerChristmasEffects();
+            return true;
+        }
     }
     return false;
 }
@@ -181,7 +186,7 @@ function showChristmasNotification(message) {
         max-width: 300px;
     `;
     
-    notification.innerHTML = `🎄 CHRISTMAS EGG! 🎄<br>${message}`;
+    notification.innerHTML = `🎄 ${translations[currentLanguage].christmasEggTitle} 🎄<br>${message}`;
     document.body.appendChild(notification);
     
     setTimeout(() => {
@@ -317,36 +322,16 @@ document.addEventListener('DOMContentLoaded', function() {
         console.log('✅ Generate button listener attached');
     }
     
-    // Test Christmas eggs button (for demonstration)
-    const testEggsBtn = document.getElementById('testEggsBtn');
-    if (!testEggsBtn) {
-        // Create a test button if it doesn't exist
-        const testBtn = document.createElement('button');
-        testBtn.textContent = 'Test Christmas Eggs';
-        testBtn.style.cssText = `
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: #ffd700;
-            color: #d50000;
-            border: none;
-            padding: 10px 15px;
-            border-radius: 5px;
-            font-weight: bold;
-            cursor: pointer;
-            z-index: 1000;
-        `;
-        testBtn.onclick = function() {
-            const testPasswords = ['santa', 'christmas', '123456', 'password', '2024'];
-            const randomPassword = testPasswords[Math.floor(Math.random() * testPasswords.length)];
-            if (passwordInput) {
-                passwordInput.value = randomPassword;
-                const analysis = analyzePasswordStrength(randomPassword);
-                updateStrengthMeter(analysis);
-                checkChristmasEggs(randomPassword);
+    // Copy password button
+    const copyBtn = document.getElementById('copyBtn');
+    if (copyBtn) {
+        copyBtn.addEventListener('click', function() {
+            if (passwordInput && passwordInput.value) {
+                navigator.clipboard.writeText(passwordInput.value).then(() => {
+                    showTempMessage(translations[currentLanguage].copySuccess);
+                });
             }
-        };
-        document.body.appendChild(testBtn);
+        });
     }
 });
 
@@ -363,12 +348,12 @@ function updateStrengthMeter(analysis) {
     }
     
     if (crackTimeElement) {
-        crackTimeElement.textContent = `Estimated crack time: ${analysis.crackTime}`;
+        crackTimeElement.textContent = `${translations[currentLanguage].estimatedCrackTime} ${analysis.crackTime}`;
     }
     
     if (recommendationsElement && analysis.recommendations.length > 0) {
         recommendationsElement.innerHTML = `
-            <h4>Recommendations:</h4>
+            <h4>${translations[currentLanguage].recommendations}:</h4>
             <ul>
                 ${analysis.recommendations.map(rec => `<li>${rec}</li>`).join('')}
             </ul>
@@ -405,6 +390,74 @@ function showTempMessage(message) {
         tempMsg.remove();
     }, 2000);
 }
+
+// =======================
+// LANGUAGE SYSTEM
+// =======================
+
+let currentLanguage = 'en';
+
+function setLanguage(lang) {
+    if (translations[lang]) {
+        currentLanguage = lang;
+        applyTranslations();
+        updateLanguageSelector();
+        saveLanguagePreference();
+    }
+}
+
+function applyTranslations() {
+    const elements = document.querySelectorAll('[data-translate]');
+    
+    elements.forEach(element => {
+        const key = element.getAttribute('data-translate');
+        if (translations[currentLanguage][key]) {
+            if (element.placeholder) {
+                element.placeholder = translations[currentLanguage][key];
+            } else {
+                element.textContent = translations[currentLanguage][key];
+            }
+        }
+    });
+
+    // Actualizar opciones del select de attack type
+    updateSelectOptions();
+}
+
+function updateSelectOptions() {
+    const attackSelect = document.getElementById('attackType');
+    if (attackSelect) {
+        Array.from(attackSelect.options).forEach(option => {
+            const key = option.getAttribute('data-translate');
+            if (key && translations[currentLanguage][key]) {
+                option.textContent = translations[currentLanguage][key];
+            }
+        });
+    }
+}
+
+function updateLanguageSelector() {
+    const selector = document.getElementById('languageSelector');
+    if (selector) {
+        selector.value = currentLanguage;
+    }
+}
+
+function saveLanguagePreference() {
+    localStorage.setItem('preferredLanguage', currentLanguage);
+}
+
+function loadLanguagePreference() {
+    const saved = localStorage.getItem('preferredLanguage');
+    if (saved && translations[saved]) {
+        setLanguage(saved);
+    }
+}
+
+// Initialize language system
+document.addEventListener('DOMContentLoaded', function() {
+    loadLanguagePreference();
+});
 
 // =======================
 // SECURITY: GLOBAL PROTECTION
@@ -478,4 +531,3 @@ function createMatrixColumn(container) {
 // Initialize matrix rain
 setTimeout(createMatrixRain, 1000);
 setInterval(createMatrixRain, 20000);
-
