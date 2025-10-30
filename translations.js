@@ -117,6 +117,25 @@ const translations = {
         currentAttempt: "Current Attempt",
         attackLog: "Attack Log",
         
+        // Attack Methods Comparison
+        comparisonTitle: "📊 Attack Methods Comparison",
+        dictAttackTitle: "🦊 Dictionary Attack",
+        dictAttackDesc: "Uses common passwords + mutation rules",
+        dictAttackSpeed: "⚡ Speed: 1M/sec",
+        dictAttackBest: "🎯 Best for: Common passwords",
+        bruteForceTitle: "💥 Brute Force",
+        bruteForceDesc: "Tries all character combinations",
+        bruteForceSpeed: "⚡ Speed: 50K/sec",
+        bruteForceBest: "🎯 Best for: Short passwords",
+        hybridTitle: "🧬 Hybrid Attack",
+        hybridDesc: "Dictionary + smart mutations",
+        hybridSpeed: "⚡ Speed: 300K/sec",
+        hybridBest: "🎯 Best for: Mixed patterns",
+        patternTitle: "🎯 Pattern Attack",
+        patternDesc: "Common sequences & human patterns",
+        patternSpeed: "⚡ Speed: 2M/sec",
+        patternBest: "🎯 Best for: Human passwords",
+        
         // Results
         resultsTitle: "Cracking Time Results",
         second: "second",
@@ -296,6 +315,25 @@ const translations = {
         currentAttempt: "Intento Actual",
         attackLog: "Registro de Ataque",
         
+        // Attack Methods Comparison
+        comparisonTitle: "📊 Comparación de Métodos de Ataque",
+        dictAttackTitle: "🦊 Ataque por Diccionario",
+        dictAttackDesc: "Usa contraseñas comunes + reglas de mutación",
+        dictAttackSpeed: "⚡ Velocidad: 1M/seg",
+        dictAttackBest: "🎯 Mejor para: Contraseñas comunes",
+        bruteForceTitle: "💥 Fuerza Bruta",
+        bruteForceDesc: "Prueba todas las combinaciones de caracteres",
+        bruteForceSpeed: "⚡ Velocidad: 50K/seg",
+        bruteForceBest: "🎯 Mejor para: Contraseñas cortas",
+        hybridTitle: "🧬 Ataque Híbrido",
+        hybridDesc: "Diccionario + mutaciones inteligentes",
+        hybridSpeed: "⚡ Velocidad: 300K/seg",
+        hybridBest: "🎯 Mejor para: Patrones mixtos",
+        patternTitle: "🎯 Ataque por Patrones",
+        patternDesc: "Secuencias comunes y patrones humanos",
+        patternSpeed: "⚡ Velocidad: 2M/seg",
+        patternBest: "🎯 Mejor para: Contraseñas humanas",
+        
         // Results
         resultsTitle: "Resultados de Tiempo de Cracking",
         second: "segundo",
@@ -474,6 +512,25 @@ const translations = {
         successProbability: "Probabilità Successo",
         currentAttempt: "Tentativo Corrente",
         attackLog: "Registro Attacco",
+        
+        // Attack Methods Comparison
+        comparisonTitle: "📊 Confronto Metodi di Attacco",
+        dictAttackTitle: "🦊 Attacco Dizionario",
+        dictAttackDesc: "Usa password comuni + regole di mutazione",
+        dictAttackSpeed: "⚡ Velocità: 1M/sec",
+        dictAttackBest: "🎯 Migliore per: Password comuni",
+        bruteForceTitle: "💥 Forza Bruta",
+        bruteForceDesc: "Prova tutte le combinazioni di caratteri",
+        bruteForceSpeed: "⚡ Velocità: 50K/sec",
+        bruteForceBest: "🎯 Migliore per: Password corte",
+        hybridTitle: "🧬 Attacco Ibrido",
+        hybridDesc: "Dizionario + mutazioni intelligenti",
+        hybridSpeed: "⚡ Velocità: 300K/sec",
+        hybridBest: "🎯 Migliore per: Pattern misti",
+        patternTitle: "🎯 Attacco Pattern",
+        patternDesc: "Sequenze comuni e pattern umani",
+        patternSpeed: "⚡ Velocità: 2M/sec",
+        patternBest: "🎯 Migliore per: Password umane",
         
         // Results
         resultsTitle: "Risultati Tempi di Cracking",
