@@ -468,19 +468,23 @@ button:hover {
     100% { transform: translateX(100%); }
 }
 
-.weak { 
+/* Strength meter classes - CORREGIDO */
+.strength-bar.weak { 
     background: linear-gradient(45deg, #ff2a6d, #ff6b6b);
     width: 25%; 
 }
-.medium { 
+
+.strength-bar.medium { 
     background: linear-gradient(45deg, #f59e0b, #fbbf24);
     width: 50%; 
 }
-.strong { 
+
+.strength-bar.strong { 
     background: linear-gradient(45deg, #10b981, #34d399);
     width: 75%; 
 }
-.very-strong { 
+
+.strength-bar.very-strong { 
     background: linear-gradient(45deg, #00f3ff, #b967ff);
     width: 100%; 
 }
@@ -1557,6 +1561,58 @@ button:hover {
     margin-bottom: 0.5rem;
 }
 
+/* ======================= */
+/* 🎄 CHRISTMAS EGGS STYLES */
+/* ======================= */
+
+@keyframes snowFall {
+    0% { 
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 0;
+    }
+    10% { 
+        opacity: 1;
+    }
+    90% { 
+        opacity: 1;
+    }
+    100% { 
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes christmasShake {
+    0%, 100% { 
+        transform: translateX(0); 
+    }
+    25% { 
+        transform: translateX(-5px); 
+    }
+    75% { 
+        transform: translateX(5px); 
+    }
+}
+
+.christmas-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(45deg, #d50000, #388e3c);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    border: 2px solid #ffd700;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    z-index: 10000;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    animation: snowFall 0.5s ease-in-out;
+    max-width: 300px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+
 /* RESPONSIVE PARA MÓVIL */
 @media (max-width: 768px) {
     body {
@@ -1646,6 +1702,15 @@ button:hover {
     
     .language-selector select {
         padding: 6px 10px;
+        font-size: 0.9rem;
+    }
+
+    /* Christmas responsive */
+    .christmas-notification {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+        max-width: none;
         font-size: 0.9rem;
     }
 }
@@ -1749,3 +1814,4 @@ html {
         font-family: 'Courier New', monospace;
     }
 }
+
