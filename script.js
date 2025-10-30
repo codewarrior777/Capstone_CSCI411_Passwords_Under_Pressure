@@ -66,11 +66,15 @@ function analyzePasswordStrength(password) {
     else if (score <= 9) crackTime = 'years';
     else crackTime = 'centuries';
     
+    // Get current language safely
+    const currentLang = window.currentLanguage || 'en';
+    const t = translations[currentLang];
+    
     // Recommendations
-    if (password.length < 8) recommendations.push(translations[currentLanguage].minLength);
-    if (!/[A-Z]/.test(password)) recommendations.push(translations[currentLanguage].useUppercase);
-    if (!/[0-9]/.test(password)) recommendations.push(translations[currentLanguage].useNumbers);
-    if (!/[^a-zA-Z0-9]/.test(password)) recommendations.push(translations[currentLanguage].useSpecialChars);
+    if (password.length < 8) recommendations.push(t.minLength);
+    if (!/[A-Z]/.test(password)) recommendations.push(t.useUppercase);
+    if (!/[0-9]/.test(password)) recommendations.push(t.useNumbers);
+    if (!/[^a-zA-Z0-9]/.test(password)) recommendations.push(t.useSpecialChars);
     if (/(123|abc)/i.test(password)) recommendations.push('Avoid sequential patterns');
     
     return {
@@ -125,36 +129,35 @@ function generatePassword(length = 12, options = {}) {
 }
 
 // =======================
-// 🎄 CHRISTMAS EGGS SYSTEM
+// 🎄 CHRISTMAS EGGS SYSTEM - CORREGIDO
 // =======================
 
 // CHRISTMAS EGGS - Detect weak and Christmas passwords
 function checkChristmasEggs(password) {
+    if (!password) return false;
+    
     const christmasEggs = {
         'santa': 'santaMessage',
         'christmas': 'christmasMessage', 
-        'present': 'presentMessage',
-        '2024': 'yearMessage',
-        '2025': 'futureMessage',
-        'reindeer': 'reindeerMessage',
-        'snowman': 'snowmanMessage',
-        '123456': 'commonMessage',
-        'password': 'weakMessage',
-        'admin': 'adminMessage',
-        'letmein': 'letmeinMessage',
-        'winter': 'winterMessage',
-        'newyear': 'newyearMessage'
+        'navidad': 'christmasMessage',
+        'natale': 'christmasMessage',
+        '123456': 'santaMessage',
+        'password': 'santaMessage',
+        'admin': 'santaMessage'
     };
     
-    if (christmasEggs[password.toLowerCase()]) {
-        const messageKey = christmasEggs[password.toLowerCase()];
-        
-        // Usa el sistema de traducciones
-        if (translations[currentLanguage][messageKey]) {
-            const message = translations[currentLanguage][messageKey];
-            showChristmasNotification(message);
-            triggerChristmasEffects();
-            return true;
+    const lowerPassword = password.toLowerCase();
+    
+    for (const [key, messageKey] of Object.entries(christmasEggs)) {
+        if (lowerPassword === key || lowerPassword.includes(key)) {
+            // Usa el sistema de traducciones
+            const currentLang = window.currentLanguage || 'en';
+            if (translations[currentLang] && translations[currentLang][messageKey]) {
+                const message = translations[currentLang][messageKey];
+                showChristmasNotification(message);
+                triggerChristmasEffects();
+                return true;
+            }
         }
     }
     return false;
@@ -184,9 +187,10 @@ function showChristmasNotification(message) {
         box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
         animation: snowFall 0.5s ease-in-out;
         max-width: 300px;
+        text-align: center;
     `;
     
-    notification.innerHTML = `🎄 ${translations[currentLanguage].christmasEggTitle} 🎄<br>${message}`;
+    notification.innerHTML = `🎄 ${message} 🎄`;
     document.body.appendChild(notification);
     
     setTimeout(() => {
@@ -280,6 +284,9 @@ document.addEventListener('DOMContentLoaded', function() {
     console.log('🔐 Password Under Pressure - System Initialized');
     console.log('🎄 Christmas Eggs System - Ready for testing!');
     
+    // Set global currentLanguage from localStorage
+    window.currentLanguage = localStorage.getItem('preferredLanguage') || 'en';
+    
     // Password input handler - MAIN FUNCTION THAT TRIGGERS EVERYTHING
     const passwordInput = document.getElementById('passwordInput');
     if (passwordInput) {
@@ -328,7 +335,7 @@ document.addEventListener('DOMContentLoaded', function() {
         copyBtn.addEventListener('click', function() {
             if (passwordInput && passwordInput.value) {
                 navigator.clipboard.writeText(passwordInput.value).then(() => {
-                    showTempMessage(translations[currentLanguage].copySuccess);
+                    showTempMessage('Password copied to clipboard!');
                 });
             }
         });
@@ -337,9 +344,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Update strength meter visual
 function updateStrengthMeter(analysis) {
-    const strengthBar = document.querySelector('.strength-bar');
-    const crackTimeElement = document.querySelector('.crack-time');
-    const recommendationsElement = document.querySelector('.recommendations');
+    const strengthBar = document.getElementById('strengthBar');
+    const crackTimeElement = document.getElementById('crackTime');
+    const recommendationsElement = document.getElementById('recommendations');
     
     if (strengthBar) {
         strengthBar.className = 'strength-bar';
@@ -348,16 +355,23 @@ function updateStrengthMeter(analysis) {
     }
     
     if (crackTimeElement) {
-        crackTimeElement.textContent = `${translations[currentLanguage].estimatedCrackTime} ${analysis.crackTime}`;
+        const currentLang = window.currentLanguage || 'en';
+        const t = translations[currentLang];
+        crackTimeElement.textContent = `${t.estimatedCrackTime} ${analysis.crackTime}`;
     }
     
     if (recommendationsElement && analysis.recommendations.length > 0) {
+        const currentLang = window.currentLanguage || 'en';
+        const t = translations[currentLang];
+        
         recommendationsElement.innerHTML = `
-            <h4>${translations[currentLanguage].recommendations}:</h4>
+            <h4>${t.recommendations}:</h4>
             <ul>
                 ${analysis.recommendations.map(rec => `<li>${rec}</li>`).join('')}
             </ul>
         `;
+    } else if (recommendationsElement) {
+        recommendationsElement.innerHTML = '';
     }
 }
 
@@ -375,13 +389,14 @@ function showTempMessage(message) {
         top: 20px;
         left: 50%;
         transform: translateX(-50%);
-        background: var(--neon-green);
-        color: var(--dark-bg);
+        background: #00ff00;
+        color: #000;
         padding: 10px 20px;
         border-radius: 20px;
         font-weight: bold;
         z-index: 10000;
-        box-shadow: 0 0 20px var(--neon-green);
+        box-shadow: 0 0 20px #00ff00;
+        font-family: 'Courier New', monospace;
     `;
     tempMsg.textContent = message;
     document.body.appendChild(tempMsg);
@@ -392,142 +407,23 @@ function showTempMessage(message) {
 }
 
 // =======================
-// LANGUAGE SYSTEM
-// =======================
-
-let currentLanguage = 'en';
-
-function setLanguage(lang) {
-    if (translations[lang]) {
-        currentLanguage = lang;
-        applyTranslations();
-        updateLanguageSelector();
-        saveLanguagePreference();
-    }
-}
-
-function applyTranslations() {
-    const elements = document.querySelectorAll('[data-translate]');
-    
-    elements.forEach(element => {
-        const key = element.getAttribute('data-translate');
-        if (translations[currentLanguage][key]) {
-            if (element.placeholder) {
-                element.placeholder = translations[currentLanguage][key];
-            } else {
-                element.textContent = translations[currentLanguage][key];
-            }
-        }
-    });
-
-    // Actualizar opciones del select de attack type
-    updateSelectOptions();
-}
-
-function updateSelectOptions() {
-    const attackSelect = document.getElementById('attackType');
-    if (attackSelect) {
-        Array.from(attackSelect.options).forEach(option => {
-            const key = option.getAttribute('data-translate');
-            if (key && translations[currentLanguage][key]) {
-                option.textContent = translations[currentLanguage][key];
-            }
-        });
-    }
-}
-
-function updateLanguageSelector() {
-    const selector = document.getElementById('languageSelector');
-    if (selector) {
-        selector.value = currentLanguage;
-    }
-}
-
-function saveLanguagePreference() {
-    localStorage.setItem('preferredLanguage', currentLanguage);
-}
-
-function loadLanguagePreference() {
-    const saved = localStorage.getItem('preferredLanguage');
-    if (saved && translations[saved]) {
-        setLanguage(saved);
-    }
-}
-
-// Initialize language system
-document.addEventListener('DOMContentLoaded', function() {
-    loadLanguagePreference();
-});
-
-// =======================
 // SECURITY: GLOBAL PROTECTION
 // =======================
 
-// Prevent window object tampering
-Object.freeze(window);
-Object.seal(window);
-
 // Security: Make critical functions read-only
-Object.defineProperty(window, 'analyzePasswordStrength', {
-    writable: false,
-    configurable: false
-});
+try {
+    Object.defineProperty(window, 'analyzePasswordStrength', {
+        writable: false,
+        configurable: false
+    });
 
-Object.defineProperty(window, 'securitySystem', {
-    writable: false,
-    configurable: false
-});
-
-// Security: Console protection
-if (SECURITY_CONFIG.enableDebugProtection) {
-    const originalDebug = console.debug;
-    console.debug = function() {
-        securitySystem.triggerIntrusionAlert("Debug console access detected");
-        return originalDebug.apply(this, arguments);
-    };
+    Object.defineProperty(window, 'securitySystem', {
+        writable: false,
+        configurable: false
+    });
+} catch (e) {
+    // Silently fail if cannot freeze
 }
 
 console.log('🎄 Christmas Eggs System - Loaded and Ready!');
-console.log('💡 Try these passwords: "santa", "christmas", "123456", "password", "2024"');
-
-// =======================
-// MATRIX RAIN ANIMATION
-// =======================
-
-function createMatrixRain() {
-    const container = document.getElementById('matrixRain');
-    if (!container) return;
-    
-    for (let i = 0; i < 50; i++) {
-        setTimeout(() => {
-            createMatrixColumn(container);
-        }, i * 200);
-    }
-}
-
-function createMatrixColumn(container) {
-    const column = document.createElement('div');
-    column.className = 'matrix-column';
-    column.style.left = Math.random() * 100 + '%';
-    column.style.animationDuration = (Math.random() * 10 + 5) + 's';
-    
-    // Add random numbers
-    const numbers = '0123456789';
-    for (let i = 0; i < 20; i++) {
-        const char = document.createElement('div');
-        char.textContent = numbers[Math.floor(Math.random() * numbers.length)];
-        char.style.animationDelay = (i * 0.2) + 's';
-        column.appendChild(char);
-    }
-    
-    container.appendChild(column);
-    
-    // Remove after animation
-    setTimeout(() => {
-        column.remove();
-    }, 15000);
-}
-
-// Initialize matrix rain
-setTimeout(createMatrixRain, 1000);
-setInterval(createMatrixRain, 20000);
+console.log('💡 Try these passwords: "santa", "christmas", "123456", "password"');
