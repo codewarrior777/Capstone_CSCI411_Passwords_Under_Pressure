@@ -83,6 +83,35 @@ body::after {
     100% { transform: translate(50px, 50px); }
 }
 
+/* Language Selector */
+.language-selector {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1001;
+}
+
+.language-selector select {
+    background: var(--card-bg);
+    color: var(--neon-blue);
+    border: 1px solid var(--neon-blue);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.language-selector select:focus {
+    outline: none;
+    box-shadow: 0 0 10px var(--neon-blue);
+}
+
+.language-selector select:hover {
+    background: rgba(0, 243, 255, 0.1);
+}
+
 /* SECURITY: Protected header with anti-tamper */
 header {
     background: rgba(10, 10, 15, 0.95);
@@ -1608,6 +1637,16 @@ button:hover {
     
     .developer-card {
         padding: 2rem 1.5rem;
+    }
+    
+    .language-selector {
+        top: 10px;
+        right: 10px;
+    }
+    
+    .language-selector select {
+        padding: 6px 10px;
+        font-size: 0.9rem;
     }
 }
 
