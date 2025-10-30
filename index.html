@@ -55,6 +55,7 @@
                 <li><a href="#experiment" data-translate="navTester">Tester</a></li>
                 <li><a href="#methodology" data-translate="navMethodology">Methodology</a></li>
                 <li><a href="#simulator" data-translate="navSimulator">Simulator</a></li>
+                <li><a href="#advanced-simulator" data-translate="navAdvanced">Advanced</a></li>
                 <li><a href="#solutions" data-translate="navSolutions">Solutions</a></li>
                 <li><a href="#about" data-translate="navAbout">About</a></li>
             </ul>
@@ -207,6 +208,131 @@ hashcat -m 1000 -a 3 hashes.txt ?a?a?a?a?a?a?a?a</code></pre>
         </div>
     </section>
 
+    <!-- Advanced Attack Simulator Section -->
+    <section id="advanced-simulator" class="advanced-simulator-section">
+        <div class="container">
+            <h2>🔥 Advanced Attack Simulator</h2>
+            <div class="security-warning">
+                <span class="warning-icon">⚠️</span>
+                <span>ADVANCED SIMULATION - Educational purposes only</span>
+            </div>
+            
+            <div class="advanced-simulator-container">
+                <div class="simulator-controls">
+                    <div class="control-group">
+                        <label for="advancedPasswordInput">Target Password:</label>
+                        <input type="text" id="advancedPasswordInput" placeholder="Enter password to simulate advanced attack..." maxlength="50">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="advancedAttackType">Attack Method:</label>
+                        <select id="advancedAttackType">
+                            <option value="dictionary">Dictionary Attack (rockyou.txt + rules)</option>
+                            <option value="bruteForce">Brute Force (Incremental)</option>
+                            <option value="hybrid">Hybrid Attack (Dictionary + mutations)</option>
+                            <option value="pattern">Pattern Attack (Common sequences)</option>
+                        </select>
+                    </div>
+
+                    <div class="attack-info">
+                        <h4>⚡ Attack Preview</h4>
+                        <div id="attackPreview" class="attack-preview">
+                            <div class="preview-item">
+                                <span class="preview-label">Estimated Time:</span>
+                                <span id="estimatedTime">-</span>
+                            </div>
+                            <div class="preview-item">
+                                <span class="preview-label">Attack Speed:</span>
+                                <span id="attackSpeed">-</span>
+                            </div>
+                            <div class="preview-item">
+                                <span class="preview-label">Success Probability:</span>
+                                <span id="successProbability">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="simulator-buttons">
+                        <button id="startAdvancedAttack" class="attack-btn advanced-btn">
+                            🚀 Launch Advanced Attack
+                        </button>
+                        <button id="stopAdvancedAttack" class="stop-btn" disabled>
+                            ⏹️ Stop Attack
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="simulator-visualization">
+                    <!-- Attack Progress -->
+                    <div class="attack-progress advanced-progress">
+                        <div class="progress-header">
+                            <h4>🔥 Attack in Progress</h4>
+                            <div id="advancedAttackStats" class="attack-stats"></div>
+                        </div>
+                        <div class="progress-bar advanced-bar">
+                            <div class="progress-fill" id="advancedProgressFill"></div>
+                        </div>
+                    </div>
+
+                    <!-- Real-time Attempt Display -->
+                    <div class="password-display advanced-display">
+                        <div class="current-attempt" id="advancedCurrentAttempt">
+                            Waiting for attack start...
+                        </div>
+                        <div class="status-message" id="advancedStatus">
+                            Advanced simulator ready. Select attack method.
+                        </div>
+                    </div>
+
+                    <!-- Attack Log -->
+                    <div class="attack-log advanced-log" id="advancedAttackLog">
+                        <div class="log-entry">🔧 Advanced Attack Simulator Initialized</div>
+                        <div class="log-entry">💡 Enter a password and select attack method</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attack Methods Comparison -->
+            <div class="comparison-section">
+                <h3>📊 Attack Methods Comparison</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-card">
+                        <h4>🦊 Dictionary Attack</h4>
+                        <p>Uses common passwords + mutation rules</p>
+                        <div class="stats">
+                            <span>⚡ Speed: 1M/sec</span>
+                            <span>🎯 Best for: Common passwords</span>
+                        </div>
+                    </div>
+                    <div class="comparison-card">
+                        <h4>💥 Brute Force</h4>
+                        <p>Tries all character combinations</p>
+                        <div class="stats">
+                            <span>⚡ Speed: 50K/sec</span>
+                            <span>🎯 Best for: Short passwords</span>
+                        </div>
+                    </div>
+                    <div class="comparison-card">
+                        <h4>🧬 Hybrid Attack</h4>
+                        <p>Dictionary + smart mutations</p>
+                        <div class="stats">
+                            <span>⚡ Speed: 300K/sec</span>
+                            <span>🎯 Best for: Mixed patterns</span>
+                        </div>
+                    </div>
+                    <div class="comparison-card">
+                        <h4>🎯 Pattern Attack</h4>
+                        <p>Common sequences & human patterns</p>
+                        <div class="stats">
+                            <span>⚡ Speed: 2M/sec</span>
+                            <span>🎯 Best for: Human passwords</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Results Section -->
     <section id="results" class="results-section">
         <div class="container">
@@ -327,6 +453,7 @@ hashcat -m 1000 -a 3 hashes.txt ?a?a?a?a?a?a?a?a</code></pre>
     </footer>
 
     <script src="translations.js"></script>
+    <script src="advanced-simulator.js"></script>
     <script src="script.js"></script>
     
     <script>
@@ -436,4 +563,3 @@ hashcat -m 1000 -a 3 hashes.txt ?a?a?a?a?a?a?a?a</code></pre>
     </script>
 </body>
 </html>
-
