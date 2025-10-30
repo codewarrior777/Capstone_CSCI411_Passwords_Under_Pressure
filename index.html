@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-translate="pageTitle">Passwords Under Pressure - Cybersecurity Project</title>
     <link rel="stylesheet" href="style.css">
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#00ffff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PasswordTool">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiIGZpbGw9IiMwYTBhMGEiLz48cGF0aCBkPSJNOTYgMzJDNjQuNTM2IDMyIDM4IDU4LjUzNiAzOCA5MEMzOCAxMjEuNDY0IDY0LjUzNiAxNDggOTYgMTQ4QzEyNy40NjQgMTQ4IDE1NCAxMjEuNDY0IDE1NCA5MEMxNTQgNTguNTM2IDEyNy40NjQgMzIgOTYgMzJaTTExMiAxMjBWODEuNjA5QzEyNi42NjkgODcuNTAzIDEzOCAxMDIuMjYxIDEzOCAxMTlDMTM4IDEyMS4yMDkgMTM3LjY0NCAxMjMuMzUxIDEzNi45ODIgMTI1LjM5MkwxMTIgMTIwWk0xMTIgMTE0LjM5MVY4OC42MDlMMTI0LjM3NiAxMDEuMzc2QzEyMC4xMTggMTA1LjgxOCAxMTYuMzM1IDExMC43MTIgMTEzLjExIDExNi4wMzlMMTEyIDExNC4zOTFaTTk2IDE0MEM3OC4zMjYgMTQwIDY0IDEyNS42NzQgNjQgMTA4Vjg2QzY0IDY4LjMyNiA3OC4zMjYgNTQgOTYgNTRDMTEzLjY3NCA1NCAxMjggNjguMzI2IDEyOCA4NlYxMDhDMTI4IDEyNS42NzQgMTEzLjY3NCAxNDAgOTYgMTQwWiIgZmlsbD0iIzAwZmZmZiIvPjwvc3ZnPg==">
+    
     <!-- Security Headers -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';">
     <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -492,6 +501,9 @@ hashcat -m 1000 -a 3 hashes.txt ?a?a?a?a?a?a?a?a</code></pre>
                 const shield = document.getElementById('securityShield');
                 if (shield) shield.style.display = 'none';
             }, 3000);
+
+            // Inicializar PWA
+            initializePWA();
         });
 
         function applyTranslations(lang) {
@@ -572,6 +584,91 @@ hashcat -m 1000 -a 3 hashes.txt ?a?a?a?a?a?a?a?a</code></pre>
                 particle.style.animationDelay = Math.random() * 5 + 's';
                 container.appendChild(particle);
             }
+        }
+
+        // PWA Initialization
+        function initializePWA() {
+            // Registrar Service Worker
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', function() {
+                    navigator.serviceWorker.register('./sw.js')
+                        .then(function(registration) {
+                            console.log('Service Worker registered with scope: ', registration.scope);
+                        })
+                        .catch(function(error) {
+                            console.log('Service Worker registration failed: ', error);
+                        });
+                });
+            }
+
+            // Detectar si está corriendo como PWA
+            function isRunningAsPWA() {
+                return window.matchMedia('(display-mode: standalone)').matches || 
+                       window.navigator.standalone === true;
+            }
+
+            // Manejar el evento de instalación
+            let deferredPrompt;
+            window.addEventListener('beforeinstallprompt', (e) => {
+                // Prevenir que el mini-infobar aparezca en mobile
+                e.preventDefault();
+                // Guardar el evento para poder activarlo después
+                deferredPrompt = e;
+                // Opcional: mostrar tu propio botón de instalación
+                console.log('PWA installable - show your install button here');
+                
+                // Puedes mostrar un botón personalizado aquí:
+                // showInstallButton();
+            });
+
+            // Instalar PWA cuando el usuario lo solicite
+            window.installPWA = function() {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    deferredPrompt.userChoice.then((choiceResult) => {
+                        if (choiceResult.outcome === 'accepted') {
+                            console.log('User accepted the install prompt');
+                        } else {
+                            console.log('User dismissed the install prompt');
+                        }
+                        deferredPrompt = null;
+                    });
+                }
+            };
+
+            // Detectar cuando la app se instala exitosamente
+            window.addEventListener('appinstalled', (evt) => {
+                console.log('PWA was installed successfully');
+                // Opcional: track analytics o mostrar mensaje de agradecimiento
+            });
+
+            // Verificar si ya está instalada
+            if (isRunningAsPWA()) {
+                console.log('Running as installed PWA');
+                // Opcional: ajustar UI para modo app
+            }
+        }
+
+        // Función opcional para mostrar botón de instalación
+        function showInstallButton() {
+            const installButton = document.createElement('button');
+            installButton.textContent = '📱 Install App';
+            installButton.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: var(--cyber-blue);
+                color: black;
+                border: none;
+                padding: 10px 15px;
+                border-radius: 5px;
+                cursor: pointer;
+                z-index: 1000;
+                font-family: 'Courier New', monospace;
+                font-weight: bold;
+            `;
+            installButton.onclick = window.installPWA;
+            document.body.appendChild(installButton);
         }
     </script>
 </body>
