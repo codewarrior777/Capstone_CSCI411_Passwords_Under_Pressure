@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Passwords Under Pressure - Cybersecurity Project</title>
+    <title data-translate="pageTitle">Passwords Under Pressure - Cybersecurity Project</title>
     <link rel="stylesheet" href="style.css">
     <!-- Security Headers -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';">
@@ -34,8 +34,8 @@
     <div id="securityShield" class="security-shield">
         <div class="shield-content">
             <div class="shield-icon">🛡️</div>
-            <h3>SECURITY PROTOCOLS ACTIVE</h3>
-            <p>Cybersecurity defenses engaged</p>
+            <h3 data-translate="securityActive">SECURITY PROTOCOLS ACTIVE</h3>
+            <p data-translate="securityDescription">Cybersecurity defenses engaged</p>
         </div>
     </div>
 
@@ -51,20 +51,20 @@
                 </select>
             </div>
             <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#experiment">Tester</a></li>
-                <li><a href="#methodology">Methodology</a></li>
-                <li><a href="#simulator">Simulator</a></li>
-                <li><a href="#solutions">Solutions</a></li>
-                <li><a href="#about">About</a></li>
+                <li><a href="#home" data-translate="navHome">Home</a></li>
+                <li><a href="#experiment" data-translate="navTester">Tester</a></li>
+                <li><a href="#methodology" data-translate="navMethodology">Methodology</a></li>
+                <li><a href="#simulator" data-translate="navSimulator">Simulator</a></li>
+                <li><a href="#solutions" data-translate="navSolutions">Solutions</a></li>
+                <li><a href="#about" data-translate="navAbout">About</a></li>
             </ul>
         </nav>
     </header>
 
     <section id="home" class="hero">
         <div class="hero-content">
-            <h2 data-translate="subtitle">Advanced Password Security Analysis</h2>
-            <p>Exploring the critical role of password strength in modern cybersecurity defenses</p>
+            <h2 data-translate="heroTitle">Why Password Complexity Still Matters</h2>
+            <p data-translate="heroSubtitle">Exploring the critical role of password strength in modern cybersecurity defenses</p>
             <button onclick="location.href='#experiment'" data-translate="ctaButton">Start Testing →</button>
         </div>
     </section>
@@ -72,24 +72,24 @@
     <section class="stats">
         <div class="stat-card">
             <h3>671%</h3>
-            <p>Increase in brute force attacks (2024)</p>
+            <p data-translate="stat1">Increase in brute force attacks (2024)</p>
         </div>
         <div class="stat-card">
             <h3>81%</h3>
-            <p>Company breaches involve weak passwords</p>
+            <p data-translate="stat2">Company breaches involve weak passwords</p>
         </div>
         <div class="stat-card">
             <h3>59%</h3>
-            <p>People reuse passwords across accounts</p>
+            <p data-translate="stat3">People reuse passwords across accounts</p>
         </div>
     </section>
 
     <section id="experiment" class="experiment-section">
-        <h2>Interactive Password Tester</h2>
+        <h2 data-translate="experimentTitle">Interactive Password Tester</h2>
         <div class="password-tester">
             <div class="security-notice">
                 <span class="lock-icon">🔒</span>
-                Client-side evaluation only - no data transmitted
+                <span data-translate="securityNotice">Client-side evaluation only - no data transmitted</span>
             </div>
             <input type="text" id="passwordInput" placeholder="Test your password strength..." maxlength="100" data-translate="passwordPlaceholder">
             <div class="strength-meter">
@@ -105,45 +105,45 @@
     <!-- Methodology Section -->
     <section id="methodology" class="methodology-section">
         <div class="container">
-            <h2>Research Methodology</h2>
+            <h2 data-translate="methodologyTitle">Research Methodology</h2>
             <div class="methodology-grid">
                 <div class="method-card">
                     <div class="method-icon">🔧</div>
-                    <h3>Tools Used</h3>
+                    <h3 data-translate="toolsTitle">Tools Used</h3>
                     <ul>
-                        <li><strong>Hashcat</strong> - World's fastest password recovery tool</li>
-                        <li><strong>John the Ripper</strong> - Popular password cracking software</li>
-                        <li><strong>Kali Linux</strong> - Penetration testing environment</li>
-                        <li><strong>Custom Python Scripts</strong> - For data analysis</li>
+                        <li><strong data-translate="hashcat">Hashcat</strong> - <span data-translate="hashcatDesc">World's fastest password recovery tool</span></li>
+                        <li><strong data-translate="john">John the Ripper</strong> - <span data-translate="johnDesc">Popular password cracking software</span></li>
+                        <li><strong data-translate="kali">Kali Linux</strong> - <span data-translate="kaliDesc">Penetration testing environment</span></li>
+                        <li><strong data-translate="python">Custom Python Scripts</strong> - <span data-translate="pythonDesc">For data analysis</span></li>
                     </ul>
                 </div>
                 
                 <div class="method-card">
                     <div class="method-icon">⚡</div>
-                    <h3>Testing Parameters</h3>
+                    <h3 data-translate="paramsTitle">Testing Parameters</h3>
                     <ul>
-                        <li><strong>Hardware:</strong> RTX 4090 GPU</li>
-                        <li><strong>Attack Methods:</strong> Dictionary, Rule-based, Brute-force</li>
-                        <li><strong>Hash Types:</strong> NTLM, MD5, SHA-256</li>
-                        <li><strong>Wordlists:</strong> rockyou.txt, custom lists</li>
+                        <li><strong data-translate="hardware">Hardware:</strong> <span data-translate="hardwareDesc">RTX 4090 GPU</span></li>
+                        <li><strong data-translate="attackMethods">Attack Methods:</strong> <span data-translate="attackMethodsDesc">Dictionary, Rule-based, Brute-force</span></li>
+                        <li><strong data-translate="hashTypes">Hash Types:</strong> <span data-translate="hashTypesDesc">NTLM, MD5, SHA-256</span></li>
+                        <li><strong data-translate="wordlists">Wordlists:</strong> <span data-translate="wordlistsDesc">rockyou.txt, custom lists</span></li>
                     </ul>
                 </div>
                 
                 <div class="method-card">
                     <div class="method-icon">📊</div>
-                    <h3>Security Protocols</h3>
+                    <h3 data-translate="protocolsTitle">Security Protocols</h3>
                     <ul>
-                        <li>Client-side evaluation only</li>
-                        <li>No data storage or transmission</li>
-                        <li>Input sanitization implemented</li>
-                        <li>XSS prevention measures</li>
+                        <li data-translate="protocol1">Client-side evaluation only</li>
+                        <li data-translate="protocol2">No data storage or transmission</li>
+                        <li data-translate="protocol3">Input sanitization implemented</li>
+                        <li data-translate="protocol4">XSS prevention measures</li>
                     </ul>
                 </div>
             </div>
 
             <!-- Code Examples -->
             <div class="code-examples">
-                <h3>Example Commands</h3>
+                <h3 data-translate="examplesTitle">Example Commands</h3>
                 <div class="code-block">
                     <pre><code># Dictionary Attack
 hashcat -m 1000 -a 0 hashes.txt rockyou.txt
@@ -161,26 +161,26 @@ hashcat -m 1000 -a 3 hashes.txt ?a?a?a?a?a?a?a?a</code></pre>
     <!-- Brute Force Simulator Section -->
     <section id="simulator" class="simulator-section">
         <div class="container">
-            <h2>Brute Force Attack Simulator</h2>
+            <h2 data-translate="simulatorTitle">Brute Force Attack Simulator</h2>
             <div class="security-warning">
                 <span class="warning-icon">⚠️</span>
-                SIMULATION ONLY - No actual attacks performed
+                <span data-translate="simulatorWarning">SIMULATION ONLY - No actual attacks performed</span>
             </div>
             <div class="simulator-container">
                 <div class="simulator-controls">
                     <div class="control-group">
-                        <label for="simPassword">Test Password:</label>
-                        <input type="text" id="simPassword" placeholder="Enter password to simulate attack..." maxlength="50">
+                        <label for="simPassword" data-translate="testPassword">Test Password:</label>
+                        <input type="text" id="simPassword" placeholder="Enter password to simulate attack..." maxlength="50" data-translate="simPasswordPlaceholder">
                     </div>
                     <div class="control-group">
-                        <label for="attackType">Attack Type:</label>
+                        <label for="attackType" data-translate="attackType">Attack Type:</label>
                         <select id="attackType">
-                            <option value="basic">Basic Brute Force</option>
-                            <option value="advanced">Advanced GPU Attack</option>
-                            <option value="cloud">Cloud Cluster Attack</option>
+                            <option value="basic" data-translate="attackBasic">Basic Brute Force</option>
+                            <option value="advanced" data-translate="attackAdvanced">Advanced GPU Attack</option>
+                            <option value="cloud" data-translate="attackCloud">Cloud Cluster Attack</option>
                         </select>
                     </div>
-                    <button id="startAttack" class="attack-btn">Launch Attack Simulation</button>
+                    <button id="startAttack" class="attack-btn" data-translate="launchAttack">Launch Attack Simulation</button>
                 </div>
                 
                 <div class="simulator-visualization">
@@ -189,18 +189,18 @@ hashcat -m 1000 -a 3 hashes.txt ?a?a?a?a?a?a?a?a</code></pre>
                             <div class="progress-fill" id="progressFill"></div>
                         </div>
                         <div class="progress-stats">
-                            <span id="attemptsCount">0</span> attempts
-                            <span id="timeElapsed">0s</span> elapsed
+                            <span id="attemptsCount">0</span> <span data-translate="attemptsText">attempts</span>
+                            <span id="timeElapsed">0s</span> <span data-translate="elapsedText">elapsed</span>
                         </div>
                     </div>
                     
                     <div class="password-display">
-                        <div class="current-attempt" id="currentAttempt">Waiting to start...</div>
-                        <div class="status-message" id="statusMessage">Ready to simulate attack</div>
+                        <div class="current-attempt" id="currentAttempt" data-translate="waitingText">Waiting to start...</div>
+                        <div class="status-message" id="statusMessage" data-translate="readyText">Ready to simulate attack</div>
                     </div>
                     
                     <div class="attack-log" id="attackLog">
-                        <div class="log-entry">🔍 Attack simulation ready</div>
+                        <div class="log-entry">🔍 <span data-translate="attackReady">Attack simulation ready</span></div>
                     </div>
                 </div>
             </div>
@@ -210,28 +210,28 @@ hashcat -m 1000 -a 3 hashes.txt ?a?a?a?a?a?a?a?a</code></pre>
     <!-- Results Section -->
     <section id="results" class="results-section">
         <div class="container">
-            <h2>Cracking Time Results</h2>
+            <h2 data-translate="resultsTitle">Cracking Time Results</h2>
             <div class="results-grid">
                 <div class="result-chart">
                     <div class="chart-bar" data-time="0.001">
                         <div class="bar-label">password123</div>
                         <div class="bar-fill weak"></div>
-                        <div class="bar-time">&lt; 1 second</div>
+                        <div class="bar-time">&lt; 1 <span data-translate="second">second</span></div>
                     </div>
                     <div class="chart-bar" data-time="0.5">
                         <div class="bar-label">P@ssw0rd!</div>
                         <div class="bar-fill medium"></div>
-                        <div class="bar-time">30 minutes</div>
+                        <div class="bar-time">30 <span data-translate="minutes">minutes</span></div>
                     </div>
                     <div class="chart-bar" data-time="24">
                         <div class="bar-label">MyDog2024!</div>
                         <div class="bar-fill strong"></div>
-                        <div class="bar-time">24 hours</div>
+                        <div class="bar-time">24 <span data-translate="hours">hours</span></div>
                     </div>
                     <div class="chart-bar" data-time="876000">
                         <div class="bar-label">C0mpl3x!Ty_M@tt3r5_2024!</div>
                         <div class="bar-fill very-strong"></div>
-                        <div class="bar-time">100+ years</div>
+                        <div class="bar-time">100+ <span data-translate="years">years</span></div>
                     </div>
                 </div>
             </div>
@@ -241,38 +241,38 @@ hashcat -m 1000 -a 3 hashes.txt ?a?a?a?a?a?a?a?a</code></pre>
     <!-- Best Practices Section -->
     <section id="solutions" class="solutions-section">
         <div class="container">
-            <h2>Best Practices & Solutions</h2>
+            <h2 data-translate="solutionsTitle">Best Practices & Solutions</h2>
             <div class="solutions-grid">
                 <div class="solution-card">
-                    <h3>🔐 For Users</h3>
+                    <h3 data-translate="forUsers">🔐 For Users</h3>
                     <ul>
-                        <li>Use 12+ character passwords</li>
-                        <li>Combine length + complexity</li>
-                        <li>Enable Multi-Factor Authentication (MFA)</li>
-                        <li>Use password managers</li>
-                        <li>Never reuse passwords</li>
+                        <li data-translate="practice1">Use 12+ character passwords</li>
+                        <li data-translate="practice2">Combine length + complexity</li>
+                        <li data-translate="practice3">Enable Multi-Factor Authentication (MFA)</li>
+                        <li data-translate="practice4">Use password managers</li>
+                        <li data-translate="practice5">Never reuse passwords</li>
                     </ul>
                 </div>
                 
                 <div class="solution-card">
-                    <h3>🏢 For Organizations</h3>
+                    <h3 data-translate="forOrganizations">🏢 For Organizations</h3>
                     <ul>
-                        <li>Implement password policies</li>
-                        <li>Regular security training</li>
-                        <li>Monitor breach databases</li>
-                        <li>Use enterprise password managers</li>
-                        <li>Conduct regular audits</li>
+                        <li data-translate="org1">Implement password policies</li>
+                        <li data-translate="org2">Regular security training</li>
+                        <li data-translate="org3">Monitor breach databases</li>
+                        <li data-translate="org4">Use enterprise password managers</li>
+                        <li data-translate="org5">Conduct regular audits</li>
                     </ul>
                 </div>
                 
                 <div class="solution-card">
-                    <h3>🛠️ Technical Solutions</h3>
+                    <h3 data-translate="technicalSolutions">🛠️ Technical Solutions</h3>
                     <ul>
-                        <li>Rate limiting on login attempts</li>
-                        <li>Account lockout policies</li>
-                        <li>Password strength meters</li>
-                        <li>Breached password detection</li>
-                        <li>Biometric authentication</li>
+                        <li data-translate="tech1">Rate limiting on login attempts</li>
+                        <li data-translate="tech2">Account lockout policies</li>
+                        <li data-translate="tech3">Password strength meters</li>
+                        <li data-translate="tech4">Breached password detection</li>
+                        <li data-translate="tech5">Biometric authentication</li>
                     </ul>
                 </div>
             </div>
@@ -282,7 +282,7 @@ hashcat -m 1000 -a 3 hashes.txt ?a?a?a?a?a?a?a?a</code></pre>
     <!-- About the Developer Section -->
     <section id="about" class="about-section">
         <div class="container">
-            <h2>About the Developer</h2>
+            <h2 data-translate="aboutTitle">About the Developer</h2>
             <div class="about-content">
                 <div class="developer-card">
                     <div class="developer-avatar">
@@ -290,31 +290,31 @@ hashcat -m 1000 -a 3 hashes.txt ?a?a?a?a?a?a?a?a</code></pre>
                         <span>🚀</span>
                     </div>
                     <div class="developer-info">
-                        <h3>Computer Science & Information Security</h3>
+                        <h3 data-translate="devTitle">Computer Science & Information Security</h3>
                         <div class="skills-grid">
-                            <div class="skill-tag">Cybersecurity</div>
-                            <div class="skill-tag">Web Development</div>
-                            <div class="skill-tag">Penetration Testing</div>
-                            <div class="skill-tag">Network Security</div>
-                            <div class="skill-tag">JavaScript</div>
-                            <div class="skill-tag">Python</div>
+                            <div class="skill-tag" data-translate="skill1">Cybersecurity</div>
+                            <div class="skill-tag" data-translate="skill2">Web Development</div>
+                            <div class="skill-tag" data-translate="skill3">Penetration Testing</div>
+                            <div class="skill-tag" data-translate="skill4">Network Security</div>
+                            <div class="skill-tag" data-translate="skill5">JavaScript</div>
+                            <div class="skill-tag" data-translate="skill6">Python</div>
                         </div>
-                        <p class="passion">Passionate about building secure digital futures and educating others about cybersecurity threats and prevention.</p>
+                        <p class="passion" data-translate="devPassion">Passionate about building secure digital futures and educating others about cybersecurity threats and prevention.</p>
                     </div>
                 </div>
                 
                 <div class="project-stats">
                     <div class="project-stat">
                         <div class="stat-number">500+</div>
-                        <div class="stat-label">Lines of Code</div>
+                        <div class="stat-label" data-translate="statLines">Lines of Code</div>
                     </div>
                     <div class="project-stat">
                         <div class="stat-number">6</div>
-                        <div class="stat-label">Interactive Sections</div>
+                        <div class="stat-label" data-translate="statSections">Interactive Sections</div>
                     </div>
                     <div class="project-stat">
                         <div class="stat-number">100%</div>
-                        <div class="stat-label">Secure Client-side</div>
+                        <div class="stat-label" data-translate="statSecure">Secure Client-side</div>
                     </div>
                 </div>
             </div>
@@ -323,7 +323,7 @@ hashcat -m 1000 -a 3 hashes.txt ?a?a?a?a?a?a?a?a</code></pre>
 
     <footer class="footer-security">
         <div data-translate="securityNotice">🔒 Secure Connection Established</div>
-        <div>Passwords Under Pressure - Cybersecurity Research Project</div>
+        <div data-translate="projectName">Passwords Under Pressure - Cybersecurity Research Project</div>
     </footer>
 
     <script src="translations.js"></script>
@@ -355,6 +355,21 @@ hashcat -m 1000 -a 3 hashes.txt ?a?a?a?a?a?a?a?a</code></pre>
                     }
                 }
             });
+
+            // Actualizar opciones del select de attack type
+            updateSelectOptions();
+        }
+
+        function updateSelectOptions() {
+            const attackSelect = document.getElementById('attackType');
+            if (attackSelect) {
+                Array.from(attackSelect.options).forEach(option => {
+                    const key = option.getAttribute('data-translate');
+                    if (key && translations[currentLanguage][key]) {
+                        option.textContent = translations[currentLanguage][key];
+                    }
+                });
+            }
         }
 
         function updateLanguageSelector() {
